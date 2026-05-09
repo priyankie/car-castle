@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Car Castle | Fleet - Find Your Perfect Ride</title>
+
+    <!-- Bootstrap & Custom CSS -->
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.css' %}">
+
+    <style>
+        /* Enhanced Search Widget - Made More Attractive */
+        .cr-search-widget {
+            --cr-red: #e63946;
+            --cr-dark-red: #c41e3a;
+            --cr-gold: #ffd700;
+            --cr-white: #ffffff;
+            --cr-light-gray: #f8f9fa;
+            --cr-dark: #1e1e2f;
+            
+            background: linear-gradient(145deg, #ffffff 0%, #fff5f5 100%);
+            padding: 40px 30px;
+            border-radius: 50px 50px 50px 50px;
+            box-shadow: 0 30px 60px rgba(230, 57, 70, 0.25), 0 10px 20px rgba(0,0,0,0.1);
+            font-family: 'Poppins', sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            position: relative;
+            z-index: 1000;
+            overflow: visible;
+            backdrop-filter: blur(10px);
+        }
+
+        .cr-search-widget::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230,57,70,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .cr-search-widget::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #e63946, #ffd700, #e63946, transparent);
+            animation: shimmer 3s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .cr-search-widget h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+
+        .cr-search-widget h3 i {
+            background: linear-gradient(135deg, #e63946, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 10px;
+        }
+
+        .cr-search-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #e63946, #ffd700, #e63946);
+            border-radius: 4px;
+            animation: widthPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes widthPulse {
+            0%, 100% { width: 100px; opacity: 0.8; }
+            50% { width: 150px; opacity: 1; }
+        }
+
+        .cr-search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .cr-field {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .cr-field label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e63946;
+            font-size: 18px;
+            z-index: 1003;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cr-field input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 3px solid rgba(230, 57, 70, 0.2);
+            border-radius: 60px;
+            font-size: 16px;
+            color: #333;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255,255,255,0.95);
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.1);
+            position: relative;
+            z-index: 1002;
+        }
+
+        .cr-field input:focus {
+            border-color: #e63946;
+            outline: none;
+            background: #ffffff;
+            box-shadow: 0 20px 30px rgba(230, 57, 70, 0.2);
+            transform: scale(1.02) translateY(-3px);
+            padding-left: 60px;
+        }
+
+        .cr-field input:focus + label {
+            transform: translateY(-50%) scale(1.1);
+            color: #ffd700;
+        }
+
+        .cr-field input::placeholder {
+            color: #999;
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        .cr-btn {
+            background: linear-gradient(135deg, #e63946, #c41e3a, #e63946);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.4);
+            border: 2px solid rgba(255,255,255,0.3);
+            min-width: 180px;
+            animation: gradientShift 3s ease infinite;
+            z-index: 1000;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .cr-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .cr-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 40px rgba(230, 57, 70, 0.5);
+        }
+
+        .cr-btn:hover::before {
+            left: 100%;
+        }
+
+        .cr-btn i {
+            margin-right: 10px;
+            font-size: 18px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* Search Suggestions - FIXED VISIBILITY */
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            z-index: 9999 !important;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 10px;
+            display: none;
+            border: 3px solid rgba(230, 57, 70, 0.3);
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .search-suggestions.active {
+            display: block;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            z-index: 10000;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #e63946, #ffd700);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            z-index: 10001;
+        }
+
+        .suggestion-item:hover {
+            background: linear-gradient(90deg, #fff5f5, #ffffff);
+            padding-left: 35px;
+        }
+
+        .suggestion-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .suggestion-item i:first-child {
+            color: #e63946;
+            margin-right: 15px;
+            font-size: 20px;
+            animation: carMove 2s ease infinite;
+        }
+
+        @keyframes carMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .suggestion-item strong {
+            font-size: 16px;
+            color: #1e1e2f;
+        }
+
+        .suggestion-item small {
+            color: #666;
+            font-size: 13px;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .suggestion-item .price-tag {
+            background: linear-gradient(135deg, #e63946, #ffd700);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 15px;
+            box-shadow: 0 5px 10px rgba(230, 57, 70, 0.3);
+            white-space: nowrap;
+        }
+
+        /* Rest of your existing styles remain exactly the same */
+        .product-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            height: 100%;
+            margin-bottom: 30px;
+        }
+
+        .product-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--cr-red);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.15);
+        }
+
+        .product-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cr-red), var(--cr-dark-red));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-item:hover::before {
+            opacity: 1;
+        }
+
+        .product-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .down-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 240px);
+        }
+
+        .down-content h4 {
+            color: #2a2a2a;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        .down-content h6 {
+            color: var(--cr-red);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .down-content h6 small {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .car-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .car-specs strong {
+            color: #333;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            min-width: 70px;
+            margin: 5px 0;
+        }
+
+        .car-specs i {
+            color: var(--cr-red);
+            font-size: 18px;
+        }
+
+        .down-content span {
+            display: block;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .down-content span a {
+            background: linear-gradient(135deg, var(--cr-red), var(--cr-dark-red));
+            color: white;
+            padding: 12px 35px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            border: 2px solid transparent;
+            width: 100%;
+        }
+
+        .down-content span a:hover {
+            background: transparent;
+            color: var(--cr-red);
+            border-color: var(--cr-red);
+            transform: translateY(-2px);
+        }
+
+        .category-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .category-filter h4 {
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .category-btn {
+            margin: 5px;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn i {
+            margin-right: 8px;
+        }
+
+        .badge-light {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+            font-weight: 600;
+        }
+
+        .alert-info {
+            border-radius: 10px;
+            border-left: 5px solid #17a2b8;
+        }
+
+        .no-cars-message {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 50px 20px;
+        }
+
+        .no-cars-message i {
+            font-size: 60px;
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .cr-search-widget {
+                margin: 20px 15px;
+                padding: 30px 20px;
+            }
+            
+            .cr-search-form {
+                flex-direction: column;
+            }
+            
+            .cr-field {
+                min-width: 100%;
+            }
+            
+            .cr-btn {
+                width: 100%;
+            }
+            
+            .search-suggestions {
+                position: fixed;
+                top: auto;
+                left: 20px;
+                right: 20px;
+                max-width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+    
+    {% include 'header.html' %}
+  
+    <!-- Page Content -->
+    <div class="page-heading about-heading header-text" style="background-image: url('{% static 'images/banner2.jpg' %}'); background-size: cover; background-position: center; padding: 100px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="text-content">
+                        <h4>GO YOUR OWN WAY!</h4>
+                        <h2>Our Premium Fleet</h2>
+                        <p class="mt-3">Choose from our collection of luxury and economy vehicles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Widget - Made Attractive -->
+    <div class="container">
+        <div class="cr-search-widget">
+            <h3 class="text-center">
+                <i class="fas fa-search"></i> Find Your Perfect Car
+            </h3>
+            <form class="cr-search-form" method="GET" action="{% url 'fleet' %}" id="searchForm">
+                <div class="cr-field">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        id="searchInput"
+                        placeholder="Search by car name or type..." 
+                        value="{{ request.GET.search|default:'' }}"
+                        autocomplete="off"
+                    />
+                    <label for="searchInput"><i class="fas fa-car"></i></label>
+                    <div class="search-suggestions" id="suggestionsBox"></div>
+                </div>
+
+                <button type="submit" class="cr-btn">
+                    <i class="fas fa-search"></i> Search Now
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Filter Section -->
+    <div class="container page-content">
+        <div class="category-filter">
+            <!-- Category Filter Buttons -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h4 class="mb-4">
+                        <i class="fas fa-filter"></i> Filter by Category:
+                    </h4>
+                    <div class="d-flex flex-wrap">
+                        <a href="{% url 'fleet' %}" 
+                           class="btn {% if not current_category %}btn-danger{% else %}btn-outline-danger{% endif %} category-btn">
+                            <i class="fas fa-car"></i> All Cars
+                        </a>
+                        {% for category in categories %}
+                        <a href="{% url 'fleet' %}?category={{ category.id }}" 
+                           class="btn {% if current_category and current_category.id == category.id %}btn-danger{% else %}btn-outline-danger{% endif %} category-btn">
+                            <i class="fas fa-tag"></i> {{ category.name }}
+                            {% if category.car_count %}
+                            <span class="badge badge-light ml-2">{{ category.car_count }}</span>
+                            {% endif %}
+                        </a>
+                        {% empty %}
+                        <div class="alert alert-warning w-100 text-center">
+                            <i class="fas fa-info-circle"></i> No categories available yet.
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Current Category Info -->
+            {% if current_category %}
+            <div class="alert alert-info mt-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-filter"></i> Showing: {{ current_category.name }}
+                        </h5>
+                        <p class="mb-0">Displaying {{ cars.count }} car{{ cars.count|pluralize }} in this category.</p>
+                    </div>
+                    <a href="{% url 'fleet' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-times"></i> Clear Filter
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Search Info -->
+            {% if request.GET.search %}
+            <div class="alert alert-info mt-4">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1">
+                            <i class="fas fa-search"></i> Searching for: "{{ request.GET.search }}"
+                        </h5>
+                        <p class="mb-0">Found {{ cars.count }} car{{ cars.count|pluralize }} matching your search.</p>
+                    </div>
+                    <a href="{% url 'fleet' %}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-times"></i> Clear Search
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Cars Grid Section -->
+        <div class="products">
+            <div class="container">
+                <div class="row">
+                    {% for car in cars %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="product-item">
+                            <a href="{% url 'car_detail' car_id=car.id %}">
+                                {% if car.photo %}
+                                    <img src="{{ car.photo.url }}" alt="{{ car.name }}" class="img-fluid">
+                                {% else %}
+                                    <img src="{% static 'images/default-car.jpg' %}" alt="{{ car.name }}" class="img-fluid">
+                                {% endif %}
+                            </a>
+                            <div class="down-content">
+                                <h4>{{ car.name }}</h4>
+                                
+                                <div class="car-rating">
+                                    <div class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span class="rating-text">(4.5)</span>
+                                </div>
+                                
+                                <h6>
+                                    <small>from</small> ₹{{ car.rent_per_hour }}<small>/hour</small>
+                                </h6>
+                                
+                                <!-- Car Specs Row 1 -->
+                                <div class="car-specs">
+                                    <strong title="seats">
+                                        <i class="fas fa-user"></i>
+                                        {% if car.seats %}{{ car.seats }} Seats{% else %}5 Seats{% endif %}
+                                    </strong>
+                                    <strong title="transmission">
+                                        <i class="fas fa-cog"></i>
+                                        {% if car.Transmission %}{{ car.Transmission }}{% else %}Auto{% endif %}
+                                    </strong>
+                                    <strong title="fuel">
+                                        <i class="fas fa-gas-pump"></i>
+                                        {% if car.Fuel %}{{ car.Fuel }}{% else %}Petrol{% endif %}
+                                    </strong>
+                                </div>
+
+                                <!-- Car Specs Row 2 -->
+                                <div class="car-specs">
+                                    <strong title="color">
+                                        <i class="fas fa-palette"></i>
+                                        {% if car.Exterior_Color %}{{ car.Exterior_Color }}{% else %}Black{% endif %}
+                                    </strong>
+                                    <strong title="type">
+                                        <i class="fas fa-car"></i>
+                                        {% if car.car_type %}{{ car.car_type }}{% else %}Sedan{% endif %}
+                                    </strong>
+                                    <strong title="year">
+                                        <i class="fas fa-calendar"></i>
+                                        {% if car.Model_Year %}{{ car.Model_Year }}{% else %}2024{% endif %}
+                                    </strong>
+                                </div>
+                                
+                                <span>
+                                    <a href="{% url 'car_detail' car_id=car.id %}">
+                                        <i class="fas fa-eye"></i> View Details
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="no-cars-message">
+                            <i class="fas fa-car"></i>
+                            <h3>No Cars Found</h3>
+                            <p class="text-muted">{% if request.GET.search %}No cars match "{{ request.GET.search }}"{% else %}Currently no cars are available{% endif %}</p>
+                            <a href="{% url 'fleet' %}" class="btn btn-danger mt-3">
+                                <i class="fas fa-sync-alt"></i> View All Cars
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="{% static 'jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Additional Scripts -->
+    <script src="{% static 'js/custom.js' %}"></script>
+    <script src="{% static 'js/owl.js' %}"></script>
+
+    <script>
+        // Global function for redirect
+        function redirectToCarDetail(carId) {
+            window.location.href = '/car/' + carId + '/';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const suggestionsBox = document.getElementById('suggestionsBox');
+            
+            // Get all cars for suggestions - from Django context
+            const cars = [
+                {% for car in cars %}
+                {
+                    id: {{ car.id }},
+                    name: "{{ car.name|escapejs }}",
+                    type: "{{ car.car_type|escapejs }}",
+                    price: "{{ car.rent_per_hour }}"
+                }{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            ];
+
+            if (searchInput) {
+                // Live search suggestions
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase().trim();
+                    
+                    if (query.length < 1) {
+                        suggestionsBox.classList.remove('active');
+                        return;
+                    }
+
+                    // Filter cars that match the search
+                    const matches = cars.filter(car => 
+                        car.name.toLowerCase().includes(query) || 
+                        car.type.toLowerCase().includes(query)
+                    ).slice(0, 5);  // Show top 5 matches
+
+                    if (matches.length > 0) {
+                        let html = '';
+                        matches.forEach(car => {
+                            html += `
+                                <div class="suggestion-item" onclick="redirectToCarDetail(${car.id})">
+                                    <i class="fas fa-car"></i>
+                                    <div style="flex-grow: 1;">
+                                        <strong>${car.name}</strong>
+                                        <small>${car.type} • ₹${car.price}/hour</small>
+                                    </div>
+                                    <span class="price-tag">View →</span>
+                                </div>
+                            `;
+                        });
+                        suggestionsBox.innerHTML = html;
+                        suggestionsBox.classList.add('active');
+                    } else {
+                        suggestionsBox.innerHTML = `
+                            <div class="suggestion-item" style="cursor: default; justify-content: center;">
+                                <i class="fas fa-search" style="color: #e63946;"></i>
+                                <span style="color: #666;">No matches found for "${query}"</span>
+                            </div>
+                        `;
+                        suggestionsBox.classList.add('active');
+                    }
+                });
+
+                // Close suggestions when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                        suggestionsBox.classList.remove('active');
+                    }
+                });
+
+                // Prevent form submission if empty search
+                document.getElementById('searchForm').addEventListener('submit', function(e) {
+                    if (searchInput.value.trim() === '') {
+                        e.preventDefault();
+                        window.location.href = "{% url 'fleet' %}";
+                    }
+                });
+            }
+
+            // Add animation to cards on hover
+            const cards = document.querySelectorAll('.product-item');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transition = 'all 0.3s ease';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}Manage Payments - Car Castle Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-credit-card" style="color: #e31e24; margin-right: 10px;"></i> Payments Management</h1>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card" style="border-left: 4px solid #e31e24;">
+                <div class="card-body">
+                    <h3>₹{{ total_revenue|default:"0" }}</h3>
+                    <p class="text-muted">Total Revenue</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card" style="border-left: 4px solid #28a745;">
+                <div class="card-body">
+                    <h3>{{ total_payments|default:"0" }}</h3>
+                    <p class="text-muted">Total Transactions</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card" style="border-left: 4px solid #17a2b8;">
+                <div class="card-body">
+                    <h3>₹{{ avg_payment|default:"0" }}</h3>
+                    <p class="text-muted">Average Payment</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payments Table -->
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Booking</th>
+                        <th>Customer</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payment in payments %}
+                    <tr>
+                        <td>{{ payment.transaction_id|default:"N/A" }}</td>
+                        <td>{{ payment.booking.booking_reference }}</td>
+                        <td>{{ payment.booking.customer.name }}</td>
+                        <td>₹{{ payment.amount }}</td>
+                        <td>{{ payment.payment_method }}</td>
+                        <td>
+                            <span class="badge" style="background: {% if payment.payment_status == 'Completed' %}#28a745{% else %}#ffc107{% endif %}; color: white; padding: 5px 10px; border-radius: 20px;">
+                                {{ payment.payment_status }}
+                            </span>
+                        </td>
+                        <td>{{ payment.payment_date|date:"d M Y H:i" }}</td>
+                        <td>
+                            <a href="/admin/car_castle_app/payment/{{ payment.id }}/change/" class="btn btn-sm btn-primary">View</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4">No payments found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border: none;
+    }
+    table th {
+        border-top: none;
+        font-weight: 600;
+        color: #666;
+    }
+</style>
+{% endblock %}

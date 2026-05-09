@@ -1,0 +1,70 @@
+    {% load static %} 
+      <!-- Header -->
+     <head>
+       <!-- Bootstrap & Custom CSS -->
+    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.css' %}">
+
+     </head>
+    <header class="">
+      <nav class="navbar navbar-expand-lg">
+        <div class="container">
+          <a class="navbar-brand" href="/"><h2>car <em>castle </em></h2></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarResponsive">
+           <!-- Replace your current <ul> with this -->
+<ul class="navbar-nav ml-auto" id="nav-list">
+    <li class="nav-item">
+        <a class="nav-link" href="/">Home</a>
+    </li> 
+
+
+
+<!-- =============================================================================== -->
+<!-- templates/header.html - Update the fleet dropdown -->
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="false">Fleet</a>
+    <div class="dropdown-menu">
+        <!-- All Cars -->
+        <a class="dropdown-item" href="{% url 'fleet' %}">
+            <i class="fas fa-car"></i> All Cars
+        </a>
+        <div class="dropdown-divider"></div>
+        
+        <!-- Dynamic Categories from Database -->
+        {% for category in categories %}
+            <a class="dropdown-item" href="{% url 'fleet' %}?category={{ category.id }}">
+                <i class="fas fa-tag"></i> {{ category.name }}
+                {% if category.car_count %}
+                <span class="badge badge-primary float-right">{{ category.car_count }}</span>
+                {% endif %}
+            </a>
+        {% empty %}
+            <a class="dropdown-item" href="{% url 'fleet' %}">
+                <i class="fas fa-car"></i> Browse All Cars
+            </a>
+        {% endfor %}
+    </div>
+</li>
+
+<!-- ====================================================================================== -->
+
+
+
+
+
+
+    <li class="nav-item"><a class="nav-link" href="/about">About Us</a></li>
+    <li class="nav-item"><a class="nav-link" href="/contact">Contact Us</a></li>
+    <li class="nav-item"><a class="nav-link" href="/terms">Terms & conditions</a></li>
+    <li class="nav-item"><a class="nav-link" href="/welcome">Account</a></li>
+</ul>
+ 
+          </div>
+        </div>
+      </nav>
+    </header>

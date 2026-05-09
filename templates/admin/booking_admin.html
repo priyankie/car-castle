@@ -1,0 +1,148 @@
+{% extends 'admin/base_site.html' %}
+{% load static %}
+
+{% block title %}Manage Bookings - Car Castle Admin{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-calendar-check" style="color: #e31e24; margin-right: 10px;"></i> Bookings Management</h1>
+        <a href="/admin/car_castle_app/booking/add/" class="btn" style="background: #e31e24; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">
+            <i class="fas fa-plus"></i> Add New Booking
+        </a>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card" style="border-left: 4px solid #e31e24;">
+                <div class="card-body">
+                    <h3>{{ total_bookings|default:"0" }}</h3>
+                    <p class="text-muted">Total Bookings</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card" style="border-left: 4px solid #28a745;">
+                <div class="card-body">
+                    <h3>{{ completed_bookings|default:"0" }}</h3>
+                    <p class="text-muted">Completed</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card" style="border-left: 4px solid #ffc107;">
+                <div class="card-body">
+                    <h3>{{ upcoming_bookings|default:"0" }}</h3>
+                    <p class="text-muted">Upcoming</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card" style="border-left: 4px solid #17a2b8;">
+                <div class="card-body">
+                    <h3>{{ active_bookings|default:"0" }}</h3>
+                    <p class="text-muted">Active</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search and Filter -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" class="row">
+                <div class="col-md-4">
+                    <input type="text" name="search" class="form-control" placeholder="Search by ID or customer..." value="{{ search_query }}">
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-control">
+                        <option value="">All Status</option>
+                        <option value="upcoming" {% if status == 'upcoming' %}selected{% endif %}>Upcoming</option>
+                        <option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+                        <option value="completed" {% if status == 'completed' %}selected{% endif %}>Completed</option>
+                        <option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn" style="background: #e31e24; color: white;">Apply Filters</button>
+                    <a href="." class="btn btn-secondary">Clear</a>
+                </div>
+                <div class="col-md-2 text-right">
+                    <a href="?export=csv" class="btn btn-success">Export CSV</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Bookings Table -->
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Car</th>
+                        <th>Pickup Date</th>
+                        <th>Return Date</th>
+                        <th>Status</th>
+                        <th>Amount</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_reference }}</td>
+                        <td>{{ booking.customer.name }}</td>
+                        <td>{{ booking.car.name }}</td>
+                        <td>{{ booking.pickup_date|date:"d M Y H:i" }}</td>
+                        <td>{{ booking.return_date|date:"d M Y H:i" }}</td>
+                        <td>
+                            <span class="badge" style="background: 
+                                {% if booking.status == 'completed' %}#28a745
+                                {% elif booking.status == 'cancelled' %}#dc3545
+                                {% elif booking.status == 'active' %}#17a2b8
+                                {% else %}#ffc107{% endif %}; color: white; padding: 5px 10px; border-radius: 20px;">
+                                {{ booking.status|title }}
+                            </span>
+                        </td>
+                        <td>₹{{ booking.total_price }}</td>
+                        <td>
+                            <a href="/admin/car_castle_app/booking/{{ booking.id }}/change/" class="btn btn-sm btn-primary">Edit</a>
+                            <a href="/admin/car_castle_app/booking/{{ booking.id }}/delete/" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-4">No bookings found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        border: none;
+    }
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+    .btn-success {
+        background: #28a745;
+        color: white;
+    }
+    table th {
+        border-top: none;
+        font-weight: 600;
+        color: #666;
+    }
+</style>
+{% endblock %}

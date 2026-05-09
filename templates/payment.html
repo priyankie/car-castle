@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Payment | Car Castle</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+      /* ALL YOUR EXISTING STYLES - KEPT EXACTLY THE SAME */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+
+      :root {
+        --red: #e31e24;
+        --red-dark: #c4181e;
+        --green: #28a745;
+        --dark: #333;
+        --gray: #666;
+        --light: #f9f9f9;
+        --border: #ddd;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #f1f5f9 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding: 25px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(227, 30, 36, 0.1);
+        border-top: 5px solid var(--red);
+      }
+
+      .logo {
+        font-size: 32px;
+        font-weight: 800;
+        color: var(--red);
+        margin-bottom: 10px;
+      }
+
+      .logo span {
+        color: var(--dark);
+      }
+
+      .header h1 {
+        color: var(--dark);
+        font-size: 28px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .header p {
+        color: var(--gray);
+        font-size: 16px;
+      }
+
+      .messages {
+        margin-bottom: 20px;
+      }
+
+      .alert {
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .alert i {
+        font-size: 20px;
+      }
+
+      .payment-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+      }
+
+      @media (max-width: 900px) {
+        .payment-container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .booking-summary {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .payment-form {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .section-title {
+        color: var(--dark);
+        font-size: 22px;
+        margin-bottom: 25px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--red);
+        display: flex;
+        align-items: center;
+      }
+
+      .section-title i {
+        margin-right: 10px;
+        color: var(--red);
+      }
+
+      .car-details {
+        display: flex;
+        align-items: center;
+        background: var(--light);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      .car-image {
+        width: 120px;
+        height: 80px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-right: 20px;
+        border: 3px solid var(--red);
+        flex-shrink: 0;
+      }
+
+      .car-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .car-info h3 {
+        color: var(--dark);
+        font-size: 20px;
+        margin-bottom: 5px;
+      }
+
+      .car-info p {
+        color: var(--gray);
+        font-size: 14px;
+        margin-bottom: 3px;
+      }
+
+      .car-info p i {
+        margin-right: 5px;
+        color: var(--red);
+      }
+
+      .booking-details {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px dashed var(--border);
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .detail-label {
+        color: var(--gray);
+        font-size: 15px;
+      }
+
+      .detail-value {
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 15px;
+        text-align: right;
+      }
+
+      .price-breakdown {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .price-row.total {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 2px solid var(--red);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--red);
+      }
+
+      .form-group {
+        margin-bottom: 25px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--dark);
+        font-weight: 500;
+        font-size: 15px;
+      }
+
+      .input-container {
+        position: relative;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #888;
+        font-size: 16px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 14px 45px 14px 45px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        font-size: 15px;
+        transition: all 0.3s;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--red);
+        box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1);
+      }
+
+      .payment-methods {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 500px) {
+        .payment-methods {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .payment-method {
+        position: relative;
+      }
+
+      .payment-method input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .payment-method label {
+        display: flex;
+        align-items: center;
+        padding: 15px;
+        background: var(--light);
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        min-height: 60px;
+      }
+
+      .payment-method input:checked + label {
+        border-color: var(--red);
+        background: rgba(227, 30, 36, 0.05);
+      }
+
+      .payment-icon {
+        margin-right: 10px;
+        font-size: 20px;
+        color: var(--red);
+      }
+
+      .payment-details {
+        margin-top: 20px;
+        padding: 20px;
+        background: var(--light);
+        border-radius: 10px;
+        display: none;
+      }
+
+      .payment-details.active {
+        display: block;
+      }
+
+      .security-badge {
+        display: flex;
+        align-items: center;
+        background: #f0f9f0;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+        border: 1px solid #d4edda;
+      }
+
+      .security-badge i {
+        color: var(--green);
+        font-size: 24px;
+        margin-right: 15px;
+      }
+
+      .terms {
+        display: flex;
+        align-items: flex-start;
+        margin-top: 20px;
+        padding: 15px;
+        background: var(--light);
+        border-radius: 10px;
+      }
+
+      .terms input {
+        width: 20px;
+        margin-right: 10px;
+        margin-top: 3px;
+        flex-shrink: 0;
+      }
+
+      .terms label {
+        color: var(--gray);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .terms a {
+        color: var(--red);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .terms a:hover {
+        text-decoration: underline;
+      }
+
+      .pay-button {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(
+          135deg,
+          var(--red) 0%,
+          var(--red-dark) 100%
+        );
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pay-button:hover {
+        background: linear-gradient(135deg, var(--red-dark) 0%, #a61418 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(227, 30, 36, 0.2);
+      }
+
+      .pay-button i {
+        margin-right: 10px;
+        font-size: 20px;
+      }
+
+      .pay-button:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .receipt-section {
+        margin-top: 30px;
+        padding: 20px;
+        background: var(--light);
+        border-radius: 10px;
+        border: 2px dashed var(--red);
+      }
+
+      .receipt-title {
+        color: var(--red);
+        font-size: 18px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+
+      .receipt-title i {
+        margin-right: 10px;
+      }
+
+      .download-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 500px) {
+        .download-buttons {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .download-btn {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.3s;
+      }
+
+      .download-btn.pdf {
+        background: #dc3545;
+        color: white;
+      }
+
+      .download-btn.pdf:hover {
+        background: #c82333;
+        transform: translateY(-2px);
+      }
+
+      .download-btn.image {
+        background: #6c757d;
+        color: white;
+      }
+
+      .download-btn.image:hover {
+        background: #5a6268;
+        transform: translateY(-2px);
+      }
+
+      .download-btn.print {
+        background: #007bff;
+        color: white;
+      }
+
+      .download-btn.print:hover {
+        background: #0069d9;
+        transform: translateY(-2px);
+      }
+
+      #receiptTemplate {
+        display: none;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        color: var(--gray);
+        text-decoration: none;
+        font-weight: 500;
+        margin-top: 20px;
+        transition: color 0.3s;
+      }
+
+      .back-button:hover {
+        color: var(--red);
+      }
+
+      .back-button i {
+        margin-right: 8px;
+      }
+
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--red);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .card-details-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+
+      @media (max-width: 500px) {
+        .card-details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .success-message {
+        text-align: center;
+        padding: 20px;
+        background: #d4edda;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        color: #155724;
+        display: none;
+      }
+
+      .success-message i {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      #paypal-button-container {
+        margin-top: 25px;
+        width: 100%;
+      }
+
+      /* Sandbox notice */
+      .sandbox-note {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        color: #856404;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin: 15px 0;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .sandbox-note i {
+        color: #856404;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="logo">CAR <span>CASTLE</span></div>
+        <h1><i class="fas fa-lock"></i> Complete Your Booking</h1>
+        <p>Review details and make payment</p>
+      </div>
+
+      <!-- Messages -->
+      {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+        <div
+          class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}"
+        >
+          <i
+            class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %}"
+          ></i>
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <!-- Success Message (shown after payment) -->
+      <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <h3>Payment Successful!</h3>
+        <p>Your booking has been confirmed. Download your receipt below.</p>
+      </div>
+
+      <div class="payment-container">
+        <!-- Left Column: Booking Summary -->
+        <div class="booking-summary">
+          <h2 class="section-title">
+            <i class="fas fa-receipt"></i> Booking Summary
+          </h2>
+
+          <div class="car-details">
+            <div class="car-image">
+              {% if car.photo %}
+              <img src="{{ car.photo.url }}" alt="{{ car.name }}" />
+              {% else %}
+              <div
+                style="
+                  width: 100%;
+                  height: 100%;
+                  background: #eee;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #999;
+                "
+              >
+                <i class="fas fa-car fa-2x"></i>
+              </div>
+              {% endif %}
+            </div>
+            <div class="car-info">
+              <h3>{{ car.name }}</h3>
+              <p>
+                <i class="fas fa-gas-pump"></i> {{ car.Fuel }} •
+                <i class="fas fa-cogs"></i> {{ car.Transmission }}
+              </p>
+              <p>
+                <i class="fas fa-user-friends"></i> {{ car.seats }} Seater • ₹{{
+                car.rent_per_hour }}/hour
+              </p>
+              <p><i class="fas fa-hashtag"></i> {{ car.car_number }}</p>
+            </div>
+          </div>
+
+          <div class="booking-details">
+            <div class="detail-row">
+              <span class="detail-label">Pickup Date & Time</span>
+              <span class="detail-value">{{ pickup_date }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Return Date & Time</span>
+              <span class="detail-value">{{ return_date }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Rental Duration</span>
+              <span class="detail-value">{{ hours }} hours</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Pickup Location</span>
+              <span class="detail-value">{{ pickup_location }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Dropoff Location</span>
+              <span class="detail-value">{{ dropoff_location }}</span>
+            </div>
+          </div>
+
+          <div class="price-breakdown">
+            <h3 class="section-title">
+              <i class="fas fa-calculator"></i> Price Breakdown
+            </h3>
+
+            <div class="price-row">
+              <span
+                >Base Rate (₹{{ car.rent_per_hour }}/hour × {{ hours }}
+                hours)</span
+              >
+              <span>₹{{ base_price }}</span>
+            </div>
+            <div class="price-row">
+              <span>Insurance Fee (5%)</span>
+              <span>₹{{ insurance }}</span>
+            </div>
+            <div class="price-row">
+              <span>Service Tax (18%)</span>
+              <span>₹{{ tax }}</span>
+            </div>
+            <div class="price-row total">
+              <span>Total Amount Payable</span>
+              <span>₹{{ total }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Payment Form -->
+        <div class="payment-form">
+          <h2 class="section-title">
+            <i class="fas fa-credit-card"></i> Payment Details
+          </h2>
+
+          <form
+            method="POST"
+            action="{% url 'process_payment' %}"
+            id="paymentForm"
+          >
+            {% csrf_token %}
+
+            <input type="hidden" name="car_id" value="{{ car.id }}" />
+            <input
+              type="hidden"
+              name="pickup_date"
+              value="{{ booking_data.pickup_date }}"
+            />
+            <input
+              type="hidden"
+              name="return_date"
+              value="{{ booking_data.return_date }}"
+            />
+            <input type="hidden" name="total_amount" value="{{ total }}" />
+
+            {% comment %}
+            <div class="form-group">
+              <label class="form-label">Select Payment Method</label>
+              <div class="payment-methods">
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    id="cash"
+                    value="Cash"
+                    checked
+                  />
+                  <label for="cash">
+                    <i class="fas fa-money-bill-wave payment-icon"></i>
+                    <span>Cash on Delivery</span>
+                  </label>
+                </div>
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    id="card"
+                    value="Credit Card"
+                  />
+                  <label for="card">
+                    <i class="fas fa-credit-card payment-icon"></i>
+                    <span>Credit Card</span>
+                  </label>
+                </div>
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    id="debit"
+                    value="Debit Card"
+                  />
+                  <label for="debit">
+                    <i class="fas fa-credit-card payment-icon"></i>
+                    <span>Debit Card</span>
+                  </label>
+                </div>
+                <div class="payment-method">
+                  <input
+                    type="radio"
+                    name="payment_method"
+                    id="upi"
+                    value="UPI"
+                  />
+                  <label for="upi">
+                    <i class="fas fa-mobile-alt payment-icon"></i>
+                    <span>UPI</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+            {% endcomment %}
+
+            <!-- Card Details (hidden by default) -->
+            <div class="payment-details" id="cardDetails">
+              <h3 style="margin-bottom: 15px; color: var(--dark)">
+                Card Details
+              </h3>
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <div class="input-container">
+                  <i class="fas fa-credit-card input-icon"></i>
+                  <input
+                    type="text"
+                    id="card_number"
+                    placeholder="1234 5678 9012 3456"
+                    maxlength="19"
+                    name="card_number"
+                  />
+                </div>
+              </div>
+              <div class="card-details-grid">
+                <div class="form-group">
+                  <label class="form-label">Expiry Date</label>
+                  <div class="input-container">
+                    <i class="fas fa-calendar input-icon"></i>
+                    <input
+                      type="text"
+                      id="card_expiry"
+                      placeholder="MM/YY"
+                      maxlength="5"
+                      name="card_expiry"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV</label>
+                  <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input
+                      type="password"
+                      id="card_cvv"
+                      placeholder="123"
+                      maxlength="3"
+                      name="card_cvv"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 🔴 CHANGE 1: Sandbox notice to explain USD test -->
+            <div class="sandbox-note">
+              <i class="fas fa-info-circle"></i>
+              <div>
+                <strong>Test Mode:</strong> Using USD for sandbox testing. ₹{{
+                total }} ≈ <strong>${{ total_usd }}</strong> will be charged.
+              </div>
+            </div>
+
+            <div class="security-badge">
+              <i class="fas fa-shield-alt"></i>
+              <div>
+                <h4 style="margin-bottom: 5px; color: var(--dark)">
+                  100% Secure Payment
+                </h4>
+                <p style="color: var(--gray); font-size: 14px">
+                  Your payment is processed securely. Car Castle never stores
+                  your card details.
+                </p>
+              </div>
+            </div>
+
+            <div class="terms">
+              <input type="checkbox" id="terms" required />
+              <label for="terms">
+                I agree to the
+                <a href="{% url 'terms' %}" target="_blank"
+                  >Terms & Conditions</a
+                >
+                and authorize Car Castle to proceed with my booking. I
+                understand the cancellation policy.
+              </label>
+            </div>
+
+            <!-- PayPal Button Container -->
+            <div id="paypal-button-container"></div>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading">
+              <div class="spinner"></div>
+              <p>Processing your payment...</p>
+            </div>
+
+            <a href="{% url 'car_detail' car.id %}" class="back-button">
+              <i class="fas fa-arrow-left"></i> Back to Car Details
+            </a>
+          </form>
+
+          <!-- Receipt Section (shown after payment) -->
+          <div
+            class="receipt-section"
+            id="receiptSection"
+            style="display: none"
+          >
+            <div class="receipt-title">
+              <i class="fas fa-download"></i> Download Receipt
+            </div>
+            <div class="download-buttons">
+              <button class="download-btn pdf" onclick="downloadPDF()">
+                <i class="fas fa-file-pdf"></i> PDF
+              </button>
+              <button class="download-btn image" onclick="downloadImage()">
+                <i class="fas fa-camera"></i> Image
+              </button>
+              <button class="download-btn print" onclick="printReceipt()">
+                <i class="fas fa-print"></i> Print
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden Receipt Template -->
+    <div id="receiptTemplate">
+      <div
+        style="
+          font-family: Arial;
+          padding: 30px;
+          max-width: 500px;
+          margin: 0 auto;
+        "
+      >
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 30px">
+          <h1 style="color: #e31e24; font-size: 32px; margin-bottom: 5px">
+            CAR CASTLE
+          </h1>
+          <p style="color: #666; font-size: 14px">Payment Receipt</p>
+        </div>
+
+        <!-- Receipt Info -->
+        <div
+          style="
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 10px;
+            "
+          >
+            <span style="color: #666">Receipt No:</span>
+            <span style="font-weight: 600" id="receiptNumber"></span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 10px;
+            "
+          >
+            <span style="color: #666">Date:</span>
+            <span id="receiptDate"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="color: #666">Payment Method:</span>
+            <span id="receiptPaymentMethod"></span>
+          </div>
+        </div>
+
+        <!-- Car Details -->
+        <div style="margin-bottom: 20px">
+          <h3
+            style="
+              color: #333;
+              margin-bottom: 15px;
+              border-bottom: 2px solid #e31e24;
+              padding-bottom: 5px;
+            "
+          >
+            <i class="fas fa-car" style="margin-right: 10px"></i>Car Details
+          </h3>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="color: #666">Car:</span>
+            <span style="font-weight: 500"
+              >{{ car.name }} ({{ car.car_number }})</span
+            >
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="color: #666">Duration:</span>
+            <span>{{ hours }} hours</span>
+          </div>
+        </div>
+
+        <!-- Booking Details -->
+        <div style="margin-bottom: 20px">
+          <h3
+            style="
+              color: #333;
+              margin-bottom: 15px;
+              border-bottom: 2px solid #e31e24;
+              padding-bottom: 5px;
+            "
+          >
+            <i class="fas fa-calendar" style="margin-right: 10px"></i>Booking
+            Details
+          </h3>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="color: #666">Pickup:</span>
+            <span>{{ pickup_date }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="color: #666">Return:</span>
+            <span>{{ return_date }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span style="color: #666">Pickup Location:</span>
+            <span>{{ pickup_location }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between">
+            <span style="color: #666">Dropoff Location:</span>
+            <span>{{ dropoff_location }}</span>
+          </div>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div style="margin-bottom: 20px">
+          <h3
+            style="
+              color: #333;
+              margin-bottom: 15px;
+              border-bottom: 2px solid #e31e24;
+              padding-bottom: 5px;
+            "
+          >
+            <i class="fas fa-calculator" style="margin-right: 10px"></i>Payment
+            Details
+          </h3>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span>Base Rate:</span>
+            <span>₹{{ base_price }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span>Insurance (5%):</span>
+            <span>₹{{ insurance }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+            "
+          >
+            <span>Tax (18%):</span>
+            <span>₹{{ tax }}</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-top: 10px;
+              padding-top: 10px;
+              border-top: 2px solid #e31e24;
+              font-weight: 700;
+              color: #e31e24;
+            "
+          >
+            <span>TOTAL AMOUNT:</span>
+            <span>₹{{ total }}</span>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div
+          style="
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+          "
+        >
+          <p>Thank you for choosing Car Castle!</p>
+          <p>This is a computer generated receipt.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🔴 CHANGE 2: PayPal SDK with USD (INR not supported in sandbox) -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AeE9MkPlpWGDJtzz6gitgTyu6PRJRkQ1etEFilrWE-xLrY9g4NxXgMzVDq6UVrrqqRbp0v4jviQYESdJ&currency=USD&disable-funding=card"></script>
+
+    <script>
+      // ==================== PAYMENT METHOD TOGGLES ====================
+      function toggleCardDetails() {
+        const selectedMethod = document.querySelector(
+          'input[name="payment_method"]:checked',
+        ).value;
+        const cardDetails = document.getElementById("cardDetails");
+        const cardInputs = cardDetails.querySelectorAll("input");
+
+        if (
+          selectedMethod === "Credit Card" ||
+          selectedMethod === "Debit Card"
+        ) {
+          cardDetails.style.display = "block";
+          cardInputs.forEach((input) => (input.required = true));
+        } else {
+          cardDetails.style.display = "none";
+          cardInputs.forEach((input) => (input.required = false));
+        }
+      }
+
+      document
+        .querySelectorAll('input[name="payment_method"]')
+        .forEach((method) => {
+          method.addEventListener("change", toggleCardDetails);
+        });
+
+      // ==================== CARD FORMATTING ====================
+      function formatCardNumber() {
+        let value = this.value.replace(/\s+/g, "").replace(/[^0-9]/gi, "");
+        let formatted = "";
+        for (let i = 0; i < value.length && i < 16; i++) {
+          if (i > 0 && i % 4 === 0) {
+            formatted += " ";
+          }
+          formatted += value[i];
+        }
+        this.value = formatted;
+      }
+
+      function formatExpiryDate() {
+        let value = this.value.replace(/\D/g, "");
+        if (value.length >= 2) {
+          this.value = value.substring(0, 2) + "/" + value.substring(2, 4);
+        } else {
+          this.value = value;
+        }
+      }
+
+      // ==================== PAYPAL INTEGRATION ====================
+      // Get the total amount from Django template
+      var totalAmountINR = parseFloat("{{ total|default:0 }}");
+
+      // 🔴 CHANGE 3: Convert INR to USD for sandbox testing (approximate rate: 1 USD = 83 INR)
+      var exchangeRate = 83;
+      var totalAmountUSD = (totalAmountINR / exchangeRate).toFixed(2);
+
+      // Make sure USD amount is at least $1.00 for testing
+      if (totalAmountUSD < 1.0) {
+        totalAmountUSD = "1.00";
+      }
+
+      console.log("INR:", totalAmountINR, "→ USD:", totalAmountUSD);
+
+      function submitFormData(paypalDetails) {
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("paypal-button-container").style.display =
+          "none";
+
+        const form = document.getElementById("paymentForm");
+        const formData = new FormData(form);
+
+        formData.append("payment_method", "PayPal");
+        formData.append("payment_status", "completed");
+        formData.append("paypal_order_id", paypalDetails.id);
+        formData.append(
+          "paypal_payer_email",
+          paypalDetails.payer.email_address,
+        );
+        formData.append("amount_usd", totalAmountUSD);
+        formData.append("amount_inr", totalAmountINR);
+
+        fetch(form.action, {
+          method: "POST",
+          body: formData,
+          headers: {
+            "X-CSRFToken": "{{ csrf_token }}",
+            "X-Requested-With": "XMLHttpRequest",
+          },
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            document.getElementById("loading").style.display = "none";
+            if (data.status === "success") {
+              document.getElementById("successMessage").style.display = "block";
+              document.getElementById("receiptSection").style.display = "block";
+              document.getElementById("paymentForm").style.display = "none";
+              document
+                .getElementById("receiptSection")
+                .scrollIntoView({ behavior: "smooth" });
+            } else {
+              alert(
+                "Payment completed but there was an error updating your booking. Please contact support with Order ID: " +
+                  paypalDetails.id,
+              );
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            document.getElementById("loading").style.display = "none";
+            alert(
+              "Payment completed but there was an error updating your booking. Please contact support with Order ID: " +
+                paypalDetails.id,
+            );
+          });
+      }
+
+      // Render PayPal button
+      if (typeof paypal !== "undefined") {
+        paypal
+          .Buttons({
+            style: {
+              color: "gold",
+              shape: "pill",
+              label: "pay",
+              height: 45,
+            },
+
+            createOrder: function (data, actions) {
+              if (!document.getElementById("terms").checked) {
+                alert("Please accept the Terms & Conditions to proceed.");
+                // 🔴 FIX: Throw error instead of returning false
+                throw new Error("Terms not accepted");
+              }
+
+              return actions.order.create({
+                purchase_units: [
+                  {
+                    amount: {
+                      value: totalAmountUSD,
+                      currency_code: "USD",
+                    },
+                    description:
+                      "Car Rental: {{ car.name }} for {{ hours }} hours (₹" +
+                      totalAmountINR +
+                      ")",
+                  },
+                ],
+                application_context: {
+                  shipping_preference: "NO_SHIPPING",
+                },
+              });
+            },
+
+            onApprove: function (data, actions) {
+              return actions.order.capture().then(function (details) {
+                console.log("Payment completed:", details);
+                submitFormData(details);
+              });
+            },
+
+            onError: function (err) {
+              console.error("PayPal Error:", err);
+
+              // Show more specific error message
+              let errorMessage = "There was an error processing your payment. ";
+              if (
+                err.message &&
+                err.message.includes("CURRENCY_NOT_SUPPORTED")
+              ) {
+                errorMessage =
+                  "Currency issue detected. Please refresh and try again.";
+              } else if (err.message && err.message.includes("popup")) {
+                errorMessage =
+                  "Pop-up was blocked. Please allow pop-ups for this site.";
+              }
+
+              alert(errorMessage);
+              document.getElementById("loading").style.display = "none";
+            },
+
+            onCancel: function (data) {
+              alert("Payment was cancelled. Please try again when ready.");
+              document.getElementById("loading").style.display = "none";
+            },
+          })
+          .render("#paypal-button-container")
+          .catch(function (error) {
+            console.error("PayPal render error:", error);
+            document.getElementById("paypal-button-container").innerHTML =
+              '<p style="color: red; text-align: center;">❌ PayPal failed to load. Please refresh the page.</p>';
+          });
+      } else {
+        console.error("PayPal SDK not loaded");
+        document.getElementById("paypal-button-container").innerHTML =
+          '<p style="color: red; text-align: center;">❌ PayPal SDK failed to load. Please check your internet connection.</p>';
+      }
+
+      // ==================== RECEIPT FUNCTIONS ====================
+      function getReceiptContent() {
+        const template = document
+          .getElementById("receiptTemplate")
+          .cloneNode(true);
+        template.style.display = "block";
+
+        const receiptNumber = "RCP-" + Date.now().toString().slice(-8);
+        const date = new Date().toLocaleString();
+        const paymentMethod = document.querySelector(
+          'input[name="payment_method"]:checked',
+        )
+          ? document.querySelector('input[name="payment_method"]:checked').value
+          : "PayPal";
+
+        template.querySelector("#receiptNumber").textContent = receiptNumber;
+        template.querySelector("#receiptDate").textContent = date;
+        template.querySelector("#receiptPaymentMethod").textContent =
+          paymentMethod;
+
+        return template.innerHTML;
+      }
+
+      function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        const receiptNumber = "RCP-" + Date.now().toString().slice(-8);
+        const date = new Date().toLocaleString();
+        const paymentMethod = document.querySelector(
+          'input[name="payment_method"]:checked',
+        )
+          ? document.querySelector('input[name="payment_method"]:checked').value
+          : "PayPal";
+
+        doc.setFontSize(22);
+        doc.setTextColor(227, 30, 36);
+        doc.text("CAR CASTLE", 105, 20, { align: "center" });
+
+        doc.setFontSize(14);
+        doc.setTextColor(100, 100, 100);
+        doc.text("Payment Receipt", 105, 30, { align: "center" });
+
+        doc.setFontSize(10);
+        doc.setTextColor(0, 0, 0);
+
+        let yPos = 50;
+
+        doc.text(`Receipt No: ${receiptNumber}`, 20, yPos);
+        yPos += 7;
+        doc.text(`Date: ${date}`, 20, yPos);
+        yPos += 7;
+        doc.text(`Payment Method: ${paymentMethod}`, 20, yPos);
+        yPos += 15;
+
+        doc.setFontSize(12);
+        doc.text("Car Details", 20, yPos);
+        yPos += 7;
+        doc.setFontSize(10);
+        doc.text(`Car: {{ car.name }} ({{ car.car_number }})`, 25, yPos);
+        yPos += 6;
+        doc.text(`Duration: {{ hours }} hours`, 25, yPos);
+        yPos += 6;
+        doc.text(`Pickup: {{ pickup_date }}`, 25, yPos);
+        yPos += 6;
+        doc.text(`Return: {{ return_date }}`, 25, yPos);
+        yPos += 6;
+        doc.text(`Pickup Location: {{ pickup_location }}`, 25, yPos);
+        yPos += 6;
+        doc.text(`Dropoff Location: {{ dropoff_location }}`, 25, yPos);
+        yPos += 15;
+
+        doc.setFontSize(12);
+        doc.text("Payment Details", 20, yPos);
+        yPos += 7;
+        doc.setFontSize(10);
+        doc.text(`Base Rate: ₹{{ base_price }}`, 25, yPos);
+        yPos += 6;
+        doc.text(`Insurance (5%): ₹{{ insurance }}`, 25, yPos);
+        yPos += 6;
+        doc.text(`Tax (18%): ₹{{ tax }}`, 25, yPos);
+        yPos += 10;
+
+        doc.setFontSize(14);
+        doc.setTextColor(227, 30, 36);
+        doc.text(`TOTAL: ₹{{ total }}`, 20, yPos);
+
+        yPos += 20;
+        doc.setFontSize(10);
+        doc.setTextColor(100, 100, 100);
+        doc.text("Thank you for choosing Car Castle!", 105, yPos, {
+          align: "center",
+        });
+
+        doc.save(`car-castle-receipt-${receiptNumber}.pdf`);
+      }
+
+      function downloadImage() {
+        const receiptContent = getReceiptContent();
+        const container = document.createElement("div");
+        container.innerHTML = receiptContent;
+        container.style.position = "absolute";
+        container.style.left = "-9999px";
+        document.body.appendChild(container);
+
+        const receiptNumber = "RCP-" + Date.now().toString().slice(-8);
+
+        html2canvas(container, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+        }).then((canvas) => {
+          const link = document.createElement("a");
+          link.download = `car-castle-receipt-${receiptNumber}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+          document.body.removeChild(container);
+        });
+      }
+
+      function printReceipt() {
+        const receiptContent = getReceiptContent();
+        const printWindow = window.open("", "_blank");
+
+        printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Car Castle Receipt</title>
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+                    <style>
+                        body { font-family: Arial; padding: 20px; }
+                        .receipt { max-width: 500px; margin: 0 auto; }
+                    </style>
+                </head>
+                <body>
+                    <div class="receipt">
+                        ${receiptContent}
+                    </div>
+                    <script>
+                        window.onload = function() { window.print(); }
+                    <\/script>
+                </body>
+                </html>
+            `);
+
+        printWindow.document.close();
+      }
+
+      // ==================== INITIALIZATION ====================
+      document.addEventListener("DOMContentLoaded", function () {
+        toggleCardDetails();
+
+        const cardNumberInput = document.getElementById("card_number");
+        const expiryInput = document.getElementById("card_expiry");
+
+        if (cardNumberInput) {
+          cardNumberInput.addEventListener("input", formatCardNumber);
+        }
+
+        if (expiryInput) {
+          expiryInput.addEventListener("input", formatExpiryDate);
+        }
+
+        const cvvInput = document.getElementById("card_cvv");
+        if (cvvInput) {
+          cvvInput.addEventListener("input", function () {
+            this.value = this.value.replace(/\D/g, "");
+          });
+        }
+
+        setTimeout(function () {
+          const alerts = document.querySelectorAll(".alert");
+          alerts.forEach((alert) => {
+            alert.style.display = "none";
+          });
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

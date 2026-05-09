@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% load static %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="Car Castle - Premium Car Rental Services">
+  <meta name="author" content="">
+
+  <link rel="icon" href="{% static 'images/favicon.ico' %}">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <title>Car Castle | Premium Car Rental Services</title>
+
+  <!-- Bootstrap core CSS -->
+  <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.css' %}">
+
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    /* Custom styles for about page */
+    .about-header {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url("{% static 'images/1920x500.jpg' %}");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 120px 0 100px;
+      color: white;
+      text-align: center;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+    }
+    
+    .about-header .text-content {
+      padding: 40px 0;
+    }
+    
+    .about-header h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .about-header h4 {
+      font-size: 1.3rem;
+      color: #f33f3f;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .about-features {
+      padding: 60px 0;
+    }
+    
+    .section-heading {
+      margin-bottom: 40px;
+    }
+    
+    .section-heading h2 {
+      color: #2a2a2a;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    .section-heading h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: #f33f3f;
+    }
+    
+    .section-heading p.lead {
+      font-size: 1.1rem;
+      color: #666;
+      line-height: 1.7;
+    }
+    
+    /* Mission & Vision Section - FIXED SPACING */
+    .mission-vision {
+      padding: 60px 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+      position: relative;
+    }
+    
+    .mission-vision .container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .mission-box {
+      text-align: center;
+      padding: 30px 25px;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      height: 100%;
+      border-top: 4px solid #f33f3f;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+    
+    .mission-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+    
+    .mission-box i {
+      font-size: 2.5rem;
+      color: #f33f3f;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .mission-box h3 {
+      color: #2a2a2a;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+    
+    .mission-box p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+    
+    /* Feature Boxes */
+    .feature-box {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+      border-top: 4px solid #f33f3f;
+      height: 100%;
+      text-align: center;
+    }
+    
+    .feature-box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .feature-box h4 {
+      color: #2a2a2a;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+    
+    .feature-box i {
+      font-size: 2.2rem;
+      color: #f33f3f;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .feature-box p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 0;
+    }
+    
+    /* Team Section */
+    .team-member {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      margin-bottom: 25px;
+      height: 100%;
+    }
+    
+    .team-member:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .team-member img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .team-member:hover img {
+      transform: scale(1.05);
+    }
+    
+    .down-content {
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .down-content h4 {
+      color: #2a2a2a;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+    
+    .down-content span {
+      display: block;
+      color: #666;
+      margin-bottom: 5px;
+      font-size: 0.9rem;
+    }
+    
+    /* Image styling */
+    .right-image {
+      margin-bottom: 30px;
+    }
+    
+    .right-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .right-image img:hover {
+      transform: scale(1.02);
+    }
+    
+    .left-content h4 {
+      color: #f33f3f;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.3rem;
+    }
+    
+    .left-content p {
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+    
+    /* Ensure icons are visible */
+    .fa, .fas, .far, .fal, .fad, .fab {
+      font-family: "Font Awesome 5 Free" !important;
+      font-weight: 900;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .about-header {
+        padding: 100px 0 80px;
+        min-height: 50vh;
+      }
+      
+      .about-header h2 {
+        font-size: 2.5rem;
+      }
+      
+      .about-features {
+        padding: 50px 0;
+      }
+      
+      .mission-vision {
+        padding: 50px 0;
+      }
+      
+      .section-heading h2 {
+        font-size: 1.8rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .about-header {
+        padding: 80px 0 60px;
+        min-height: 40vh;
+        background-attachment: scroll;
+      }
+      
+      .about-header h2 {
+        font-size: 2rem;
+      }
+      
+      .about-header h4 {
+        font-size: 1.1rem;
+      }
+      
+      .about-features, .mission-vision {
+        padding: 40px 0;
+      }
+      
+      .mission-box, .feature-box {
+        padding: 25px 20px;
+      }
+      
+      .team-member img {
+        height: 250px;
+      }
+      
+      .mission-box i, .feature-box i {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .about-header {
+        padding: 60px 0 40px;
+      }
+      
+      .about-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .about-header h4 {
+        font-size: 1rem;
+      }
+      
+      .section-heading h2 {
+        font-size: 1.6rem;
+      }
+      
+      .mission-box, .feature-box {
+        padding: 20px 15px;
+      }
+      
+      .team-member img {
+        height: 220px;
+      }
+    }
+    
+    /* Animation classes */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+  <div class="jumper">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</div>
+
+{% include 'header.html' %}
+
+<!-- ===== PAGE HEADING ===== -->
+<div class="about-header">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="text-content">
+          <h4>ABOUT US</h4>
+          <h2>Welcome to Car Castle</h2>
+          <p class="mt-3" style="font-size: 1.1rem; max-width: 700px; margin: 0 auto;">
+            Where luxury meets convenience in every journey
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MISSION & VISION ===== -->
+<div class="mission-vision">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 mb-4">
+        <div class="section-heading text-center">
+          <h2>Our Core Values</h2>
+          <p class="lead" style="max-width: 700px; margin: 0 auto;">
+            Driving excellence through commitment and innovation
+          </p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-4">
+        <div class="mission-box fade-in-up">
+          <i class="fas fa-bullseye"></i>
+          <h3>Our Mission</h3>
+          <p>
+            To revolutionize car rental experiences by providing premium vehicles, 
+            exceptional service, and seamless booking processes that exceed customer 
+            expectations at every turn.
+          </p>
+        </div>
+      </div>
+      
+      <div class="col-md-6 mb-4">
+        <div class="mission-box fade-in-up">
+          <i class="fas fa-eye"></i>
+          <h3>Our Vision</h3>
+          <p>
+            To become India's most trusted and preferred car rental service, 
+            setting new standards in luxury transportation and customer satisfaction 
+            across the nation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT SECTION ===== -->
+<div class="about-features">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-12 mb-5">
+        <div class="section-heading text-center">
+          <h2>The Royal Standard for Automotive Care</h2>
+          <p class="lead" style="max-width: 800px; margin: 0 auto;">
+            Welcome to Car Castle, where we believe your vehicle is not merely a mode 
+            of transport, but a rolling legacy, a personal sanctuary, and a statement 
+            of sovereign taste.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="right-image fade-in-up">
+          <img src="{% static 'images/vac.jpg' %}" class="img-fluid" alt="Car Castle Facility">
+        </div>
+      </div>
+
+      <div class="col-md-6 mb-4">
+        <div class="left-content fade-in-up">
+          <h4>Our Story: From a Simple Idea to a Road Trip Revolution</h4>
+          <p>
+            Founded in 2026, Car Castle emerged from a simple belief:
+            that renting a car should be the easiest and most exciting
+            part of any journey. What started as a passion project among
+            automotive enthusiasts has grown into a premier car rental
+            service that combines luxury, reliability, and unparalleled
+            customer experience.
+          </p>
+
+          <h4>Our Philosophy</h4>
+          <p>
+            We treat every vehicle in our fleet with the care and attention
+            it deserves. From routine maintenance to detailed cleaning,
+            we ensure each car is in pristine condition, ready to provide
+            the perfect driving experience for our valued customers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<div class="about-features" style="background: #f8f9fa;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 mb-5">
+        <div class="section-heading text-center">
+          <h2>Why Choose Car Castle?</h2>
+          <p class="lead">
+            We operate under a simple, uncompromising doctrine:
+            Treat every vehicle as crown property and every customer as royalty.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="feature-box fade-in-up">
+          <i class="fas fa-car"></i>
+          <h4>Premium Fleet</h4>
+          <p>
+            Our meticulously maintained fleet features the latest models from top 
+            manufacturers. Each vehicle undergoes rigorous 150-point inspection 
+            before every rental, ensuring optimal performance and safety.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="feature-box fade-in-up">
+          <i class="fas fa-shield-alt"></i>
+          <h4>Complete Protection</h4>
+          <p>
+            Enjoy comprehensive insurance coverage with zero deductibles and 
+            24/7 roadside assistance. Our transparent pricing includes all 
+            necessary protections, so you drive with complete peace of mind.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="feature-box fade-in-up">
+          <i class="fas fa-clock"></i>
+          <h4>Flexible Booking</h4>
+          <p>
+            Book by the hour, day, or week with our flexible plans. 
+            Easy modifications, instant confirmations, and same-day 
+            bookings available. Cancel anytime with our generous 
+            cancellation policy.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <div class="feature-box fade-in-up">
+          <i class="fas fa-headset"></i>
+          <h4>Dedicated Support</h4>
+          <p>
+            Our customer support team is available round-the-clock to assist 
+            with bookings, modifications, or emergencies. Experience personalized 
+            service that anticipates and fulfills your every need.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEAM SECTION ===== -->
+<div class="about-features">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 mb-5">
+        <div class="section-heading text-center">
+          <h4>MEET OUR TEAM</h4>
+    
+          <p class="lead">
+            Passionate professionals dedicated to redefining car rental experiences
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="team-member fade-in-up">
+          <img src="{% static 'images/janhavi.jpeg' %}" alt="Janhavi Jajoo">
+          <div class="down-content">
+            <h4>JANHAVI JAJOO</h4>
+            <span>Roll No: 27</span>
+            <span>Shri Kiritbhai D. Patel (Devgadh) Umiya BCA College</span>
+            <span>Gujarat University</span>
+            <span class="mt-3" style="color: #f33f3f; font-weight: 500; display: block;">
+              
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="team-member fade-in-up">
+          <img src="{% static 'images/pri.jpeg' %}" alt="Yadav Priyanki">
+          <div class="down-content">
+            <h4>YADAV PRIYANKI</h4>
+            <span>Roll No: 124</span>
+            <span>Shri Kiritbhai D. Patel (Devgadh) Umiya BCA College</span>
+            <span>Gujarat University</span>
+            <span class="mt-3" style="color: #f33f3f; font-weight: 500; display: block;">
+            
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="team-member fade-in-up">
+          <img src="{% static 'images/vd.jpeg' %}" alt="Vidhi Prajapati">
+          <div class="down-content">
+            <h4>VIDHI PRAJAPATI</h4>
+            <span>Roll No: 86</span>
+            <span>Shri Kiritbhai D. Patel (Devgadh) Umiya BCA College</span>
+            <span>Gujarat University</span>
+            <span class="mt-3" style="color: #f33f3f; font-weight: 500; display: block;">
+              
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% include 'footer.html' %}
+
+<!-- ===== JS FILES ===== -->
+<script src="{% static 'jquery/jquery.min.js' %}"></script>
+<script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/custom.js' %}"></script>
+<script src="{% static 'js/owl.js' %}"></script>
+
+<script>
+  // Add smooth scrolling for anchor links
+  document.addEventListener('DOMContentLoaded', function() {
+    // Preloader removal
+    setTimeout(function() {
+      document.getElementById('preloader').style.display = 'none';
+    }, 1000);
+
+    // Scroll animation function
+    function checkVisibility() {
+      const elements = document.querySelectorAll('.fade-in-up');
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+        
+        if (rect.top <= windowHeight - 100) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    
+    // Initial check
+    checkVisibility();
+    
+    // Check on scroll
+    window.addEventListener('scroll', checkVisibility);
+    
+    // Ensure Font Awesome icons are loaded
+    if (typeof FontAwesome !== 'undefined') {
+      FontAwesome.dom.i2svg();
+    }
+    
+    // Add hover effect to mission/vision boxes
+    const missionBoxes = document.querySelectorAll('.mission-box, .feature-box, .team-member');
+    missionBoxes.forEach(box => {
+      box.addEventListener('mouseenter', function() {
+        this.style.transition = 'all 0.3s ease';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

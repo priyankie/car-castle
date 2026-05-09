@@ -1,0 +1,1282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Car Castle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Status badges */
+        .booking-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-upcoming { background: #28a745; color: white; }
+        .status-active { background: #007bff; color: white; }
+        .status-completed { background: #6c757d; color: white; }
+        .status-cancelled { background: #dc3545; color: white; }
+
+        .filter-btn.active {
+            background: #e31e24 !important;
+            color: white !important;
+            border-color: #e31e24 !important;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        :root {
+            --primary-red: #e31e24;
+            --dark-red: #c4171d;
+            --light-red: #ffe6e7;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #333333;
+            --text-gray: #666666;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); min-height: 100vh; padding: 20px; }
+        
+        .welcome-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: var(--white);
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-left h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header-left p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .header-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .header-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: var(--white);
+            border-right: 1px solid var(--medium-gray);
+            padding: 30px;
+        }
+        
+        .profile-card {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--medium-gray);
+            margin-bottom: 25px;
+        }
+        
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 5px solid var(--light-red);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .default-avatar {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+        
+        .profile-name {
+            font-size: 22px;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .profile-email {
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        /* Navigation */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 20px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: var(--transition);
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: var(--light-red);
+            color: var(--primary-red);
+            border-color: var(--light-red);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(227, 30, 36, 0.3);
+        }
+        
+        .nav-item i {
+            font-size: 18px;
+            width: 24px;
+        }
+        
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            background: var(--light-gray);
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+        
+        .section-header h2 {
+            font-size: 28px;
+            color: var(--dark-gray);
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            -webkit-background-clip: text;
+            background-clip: text; 
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Stats Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+        }
+        
+        .stat-card:nth-child(1) .stat-icon { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .stat-card:nth-child(2) .stat-icon { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .stat-card:nth-child(3) .stat-icon { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .stat-info p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        
+        /* Messages */
+        .messages {
+            margin-bottom: 25px;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
+            color: #155724;
+            border: 1px solid #b1dfbb;
+        }
+        
+        .alert-error {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #721c24;
+            border: 1px solid #f1b0b7;
+        }
+        
+        .alert i {
+            font-size: 20px;
+        }
+        
+        /* Personal Details */
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .detail-item {
+            margin-bottom: 20px;
+        }
+        
+        .detail-item label {
+            display: block;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-gray);
+            padding: 15px;
+            background: var(--white);
+            border-radius: 10px;
+            border: 1px solid var(--medium-gray);
+            box-shadow: var(--shadow);
+        }
+        
+        /* Booking Items */
+        .booking-item {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .booking-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-color: var(--light-red);
+        }
+        
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-box {
+            padding: 15px;
+            background: var(--light-gray);
+            border-radius: 8px;
+        }
+        
+        .detail-box label {
+            display: block;
+            color: var(--text-gray);
+            font-size: 12px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .detail-box .value {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--dark-gray);
+        }
+        
+        .booking-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 8px;
+            color: var(--dark-gray);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+        
+        .action-btn.danger:hover {
+            background: #dc3545;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--text-gray);
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .eye-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        /* Documents */
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .document-card {
+            border: 2px dashed var(--medium-gray);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        
+        .document-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+        
+        .document-preview {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .document-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+            border: 3px solid var(--light-red);
+        }
+        
+        .pdf-preview {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .default-preview {
+            background: linear-gradient(135deg, var(--light-red), #ffcccc);
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 40px;
+            color: var(--text-gray);
+        }
+        
+        .empty-state i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        
+        .primary-btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(227, 30, 36, 0.3);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--medium-gray);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .header-right {
+                width: 100%;
+                justify-content: center;
+            }
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Welcome, {{ customer.name }}!</h1>
+                <p>Manage your account, bookings, and preferences</p>
+            </div>
+            <div class="header-right">
+                <a href="{% url 'index' %}" class="header-btn">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="{% url 'fleet' %}" class="header-btn">
+                    <i class="fas fa-car"></i> Book Car
+                </a>
+                <a href="{% url 'logout' %}" class="header-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        {% if customer.profile_picture %}
+                            <img src="{{ customer.profile_picture.url }}" alt="Profile" class="avatar">
+                        {% else %}
+                            <div class="default-avatar">
+                                {{ customer.name|make_list|first|upper }}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <h2 class="profile-name">{{ customer.name }}</h2>
+                    <p class="profile-email">{{ customer.email }}</p>
+                    <a href="{% url 'edit_profile' %}" class="nav-item" style="background: var(--light-red); color: var(--primary-red); border: 1px solid var(--light-red);">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </a>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="#personal" class="nav-item active" data-section="personal">
+                        <i class="fas fa-user-circle"></i> Personal Details
+                    </a>
+                    <a href="#bookings" class="nav-item" data-section="bookings">
+                        <i class="fas fa-history"></i> Booking History
+                    </a>
+                    <a href="#security" class="nav-item" data-section="security">
+                        <i class="fas fa-shield-alt"></i> Security
+                    </a>
+                    <a href="#documents" class="nav-item" data-section="documents">
+                        <i class="fas fa-id-card"></i> Documents
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Messages -->
+                {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ total_bookings }}</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ upcoming_count }}</h3>
+                            <p>Upcoming Trips</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ member_days }}</h3>
+                            <p>Days as Member</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Personal Details Section -->
+                <div class="content-section active" id="personal-section">
+                    <div class="section-header">
+                        <h2>Personal Details</h2>
+                        <a href="{% url 'edit_profile' %}" class="primary-btn">
+                            <i class="fas fa-edit"></i> Edit Details
+                        </a>
+                    </div>
+                    
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <label>Full Name</label>
+                            <div class="detail-value">{{ customer.name }}</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>Email Address</label>
+                            <div class="detail-value">{{ customer.email }}</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>Contact Number</label>
+                            <div class="detail-value">+91 {{ customer.contact_no }}</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>Date of Birth</label>
+                            <div class="detail-value">{{ customer.dob|date:"F d, Y" }}</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>Account Created</label>
+                            <div class="detail-value">{{ customer.created_at|date:"F d, Y" }}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Booking History Section - WITH CANCEL FUNCTIONALITY -->
+                <div class="content-section" id="bookings-section">
+                    <div class="section-header">
+                        <h2>Your Booking History</h2>
+                        {% if bookings %}
+                            <span style="color: var(--text-gray); font-size: 14px;">
+                                {{ bookings|length }} booking{{ bookings|length|pluralize }}
+                            </span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Filter Options -->
+                    <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button class="filter-btn active" data-filter="all" style="padding: 8px 16px; border: 1px solid var(--medium-gray); background: white; border-radius: 20px; cursor: pointer; transition: all 0.3s;">All</button>
+                        <button class="filter-btn" data-filter="upcoming" style="padding: 8px 16px; border: 1px solid var(--medium-gray); background: white; border-radius: 20px; cursor: pointer; transition: all 0.3s;">Upcoming</button>
+                        <!-- <button class="filter-btn" data-filter="active" style="padding: 8px 16px; border: 1px solid var(--medium-gray); background: white; border-radius: 20px; cursor: pointer; transition: all 0.3s;">Active</button> -->
+                        <!-- <button class="filter-btn" data-filter="completed" style="padding: 8px 16px; border: 1px solid var(--medium-gray); background: white; border-radius: 20px; cursor: pointer; transition: all 0.3s;">Completed</button> -->
+                        <button class="filter-btn" data-filter="cancelled" style="padding: 8px 16px; border: 1px solid var(--medium-gray); background: white; border-radius: 20px; cursor: pointer; transition: all 0.3s;">Cancelled</button>
+                    </div>
+                    
+                    <!-- Loading Indicator -->
+                    <div id="loading-indicator" style="display: none; text-align: center; padding: 40px;">
+                        <div class="spinner" style="border: 4px solid #f3f3f3; border-top: 4px solid var(--primary-red); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                        <p style="margin-top: 15px; color: var(--text-gray);">Processing...</p>
+                    </div>
+                    
+                    <!-- Bookings List -->
+                    <div id="bookings-container">
+                        {% if bookings %}
+                            {% for booking in bookings %}
+                            <div class="booking-item" data-status="{{ booking.status }}" data-booking-id="{{ booking.id }}">
+                                <div class="booking-header">
+                                    <div>
+                                        <h3 style="color: var(--dark-gray); margin-bottom: 5px;">
+                                            {{ booking.car.name }}
+                                        </h3>
+                                        <p style="color: var(--text-gray); font-size: 14px;">
+                                            <i class="fas fa-hashtag"></i> {{ booking.booking_reference }}
+                                        </p>
+                                    </div>
+                                    <div>
+                                        <span class="booking-status 
+                                            {% if booking.status == 'upcoming' %}status-upcoming
+                                            {% elif booking.status == 'active' %}status-active
+                                            {% elif booking.status == 'completed' %}status-completed
+                                            {% else %}status-cancelled{% endif %}">
+                                            {{ booking.status|title }}
+                                        </span>
+                                    </div>
+                                </div>
+<!-- ----------------------------------------------------------------------------
+
+<!-- Inside the booking-item, after the status badge -->
+                {% if booking.status == 'cancelled' %}
+                    {% if booking.payment.refund_processed %}
+                    <div style="margin-top: 10px; padding: 8px; background: #d4edda; border-radius: 5px;">
+                        <small style="color: #155724;">
+                            <i class="fas fa-check-circle"></i> Refund Processed: ₹{{ booking.total_price }}
+                        </small>
+                    </div>
+                    {% else %}
+                    <div style="margin-top: 10px; padding: 8px; background: #fff3cd; border-radius: 5px;">
+                        <small style="color: #856404;">
+                            <i class="fas fa-clock"></i> Refund Pending (5-7 business days)
+                        </small>
+                    </div>
+                    {% endif %}
+                {% endif %}
+<!-- ------------------------------------------------------------------------------------
+ -->
+
+                                
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                                    <div>
+                                        <p style="color: var(--text-gray); font-size: 13px; margin-bottom: 5px;">
+                                            <i class="fas fa-calendar-alt"></i> Pickup
+                                        </p>
+                                        <p style="font-weight: 600;">
+                                            {{ booking.pickup_date|date:"M d, Y" }}<br>
+                                            <span style="font-size: 14px; color: var(--text-gray);">{{ booking.pickup_date|time:"h:i A" }}</span>
+                                        </p>
+                                    </div>
+                                    
+                                    <div>
+                                        <p style="color: var(--text-gray); font-size: 13px; margin-bottom: 5px;">
+                                            <i class="fas fa-calendar-check"></i> Return
+                                        </p>
+                                        <p style="font-weight: 600;">
+                                            {{ booking.return_date|date:"M d, Y" }}<br>
+                                            <span style="font-size: 14px; color: var(--text-gray);">{{ booking.return_date|time:"h:i A" }}</span>
+                                        </p>
+                                    </div>
+                                    
+                                    <div>
+                                        <p style="color: var(--text-gray); font-size: 13px; margin-bottom: 5px;">
+                                            <i class="fas fa-map-marker-alt"></i> Pickup Location
+                                        </p>
+                                        <p style="font-weight: 600; font-size: 14px;">{{ booking.pickup_location }}</p>
+                                    </div>
+                                    
+                                    <div>
+                                        <p style="color: var(--text-gray); font-size: 13px; margin-bottom: 5px;">
+                                            <i class="fas fa-money-bill-wave"></i> Total
+                                        </p>
+                                        <p style="font-weight: 600; color: var(--primary-red); font-size: 18px;">
+                                            ₹{{ booking.total_price }}
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 1px solid var(--medium-gray);">
+                                    <div>
+                                        <span style="color: var(--text-gray); font-size: 13px;">
+                                            <i class="fas fa-car"></i> {{ booking.car.car_type }} • 
+                                            <i class="fas fa-clock"></i> {{ booking.total_hours }} hours • 
+                                            <i class="fas fa-calendar"></i> Booked on {{ booking.created_at|date:"M d, Y" }}
+                                        </span>
+                                    </div>
+                                    <div class="booking-actions">
+                                        {% if booking.status == 'upcoming' %}
+                                        <button type="button" class="action-btn cancel-booking" data-booking-id="{{ booking.id }}" data-booking-ref="{{ booking.booking_reference }}">
+                                            <i class="fas fa-times"></i> Cancel Booking
+        </button>
+                                        {% elif booking.status == 'completed' %}
+                                        <a href="{% url 'car_detail' booking.car.id %}" class="action-btn" style="background: var(--primary-red); color: white;">
+                                            <i class="fas fa-star"></i> Leave Review
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="empty-state">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h3>No Bookings Yet</h3>
+                                <p style="margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto;">
+                                    You haven't made any bookings yet. Explore our fleet and book your first car!
+                                </p>
+                                <a href="{% url 'fleet' %}" class="primary-btn">
+                                    <i class="fas fa-car"></i> Browse Available Cars
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Security Section -->
+                <div class="content-section" id="security-section">
+                    <div class="section-header">
+                        <h2>Security Settings</h2>
+                    </div>
+                    
+                    <form method="POST" action="{% url 'update_password' %}" id="password-form" style="max-width: 600px;">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label>Current Password</label>
+                            <div class="password-container">
+                                <input type="password" name="current_password" class="form-control" required>
+                                <button type="button" class="eye-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <div class="password-container">
+                                <input type="password" name="new_password" class="form-control" required>
+                                <button type="button" class="eye-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <div class="password-container">
+                                <input type="password" name="confirm_password" class="form-control" required>
+                                <button type="button" class="eye-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--light-red); padding: 20px; border-radius: 10px; margin-bottom: 30px; border-left: 4px solid var(--primary-red);">
+                            <h4 style="color: var(--primary-red); margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-shield-alt"></i> Password Requirements
+                            </h4>
+                            <ul style="color: var(--text-gray); font-size: 14px; padding-left: 20px; line-height: 1.6;">
+                                <li>Minimum 8 characters</li>
+                                <li>At least one uppercase letter (A-Z)</li>
+                                <li>At least one lowercase letter (a-z)</li>
+                                <li>At least one number (0-9)</li>
+                                <li>At least one special character (!@#$%^&*)</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="display: flex; gap: 15px;">
+                            <button type="submit" class="primary-btn" style="flex: 1;">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                            <button type="reset" class="action-btn" style="background: var(--light-gray);">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Documents Section -->
+                <div class="content-section" id="documents-section">
+                    <div class="section-header">
+                        <h2>Your Documents</h2>
+                        <a href="{% url 'edit_profile' %}" class="primary-btn">
+                            <i class="fas fa-upload"></i> Upload New
+                        </a>
+                    </div>
+                    
+                    <div class="documents-grid">
+                        <!-- Profile Picture -->
+                        <div class="document-card">
+                            <div class="document-preview">
+                                {% if customer.profile_picture %}
+                                    <img src="{{ customer.profile_picture.url }}" alt="Profile Picture">
+                                {% else %}
+                                    <div class="default-preview">
+                                        <i class="fas fa-user" style="font-size: 48px; color: var(--primary-red);"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <h3 style="color: var(--dark-gray); margin-bottom: 10px;">Profile Picture</h3>
+                            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
+                                {% if customer.profile_picture %}
+                                    Last updated: {{ customer.created_at|date:"M d, Y" }}
+                                {% else %}
+                                    No profile picture uploaded
+                                {% endif %}
+                            </p>
+                            <a href="{% url 'edit_profile' %}" class="action-btn" style="display: inline-flex;">
+                                <i class="fas fa-edit"></i> {% if customer.profile_picture %}Change{% else %}Upload{% endif %}
+                            </a>
+                        </div>
+                        
+                        <!-- License Photo -->
+                        <div class="document-card">
+                            <div class="document-preview">
+                                {% if customer.license_photo %}
+                                    {% if customer.license_photo.name|lower|slice:'-4:' == '.pdf' %}
+                                        <div class="pdf-preview">
+                                            <i class="fas fa-file-pdf" style="font-size: 48px; color: white;"></i>
+                                        </div>
+                                    {% else %}
+                                        <img src="{{ customer.license_photo.url }}" alt="License Photo">
+                                    {% endif %}
+                                {% else %}
+                                    <div class="default-preview">
+                                        <i class="fas fa-id-card" style="font-size: 48px; color: var(--primary-red);"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <h3 style="color: var(--dark-gray); margin-bottom: 10px;">License Photo</h3>
+                            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px;">
+                                {% if customer.license_photo %}
+                                    Last updated: {{ customer.created_at|date:"M d, Y" }}
+                                {% else %}
+                                    No license uploaded
+                                {% endif %}
+                            </p>
+                            <a href="{% url 'edit_profile' %}" class="action-btn" style="display: inline-flex;">
+                                <i class="fas fa-edit"></i> {% if customer.license_photo %}Change{% else %}Upload{% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancelModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 15px; max-width: 400px; width: 90%; padding: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
+            <div style="text-align: center;">
+                <div style="width: 60px; height: 60px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 30px; color: var(--primary-red);"></i>
+                </div>
+                <h3 style="color: var(--dark-gray); margin-bottom: 10px;">Cancel Booking?</h3>
+                <p style="color: var(--text-gray); margin-bottom: 20px;" id="modal-booking-ref"></p>
+                <p style="color: var(--text-gray); margin-bottom: 25px;">Are you sure you want to cancel this booking? This action cannot be undone.</p>
+                <div style="display: flex; gap: 10px;">
+                    <button id="confirmCancel" class="primary-btn" style="flex: 1; background: var(--primary-red);">Yes, Cancel</button>
+                    <button id="closeModal" class="action-btn" style="flex: 1; background: var(--light-gray);">No, Keep</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" style="display: none; position: fixed; bottom: 20px; right: 20px; background: white; border-radius: 10px; padding: 15px 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); border-left: 4px solid; z-index: 1001; animation: slideInRight 0.3s ease;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <i id="toast-icon" class="fas fa-check-circle" style="font-size: 20px;"></i>
+            <span id="toast-message"></span>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation between sections
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show corresponding section
+                const sectionId = this.getAttribute('data-section');
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(`${sectionId}-section`).classList.add('active');
+            });
+        });
+        
+        // Password visibility toggle
+        document.querySelectorAll('.eye-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+                input.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+        });
+        
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const bookingItems = document.querySelectorAll('.booking-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.dataset.filter;
+                
+                // Filter bookings
+                bookingItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.status === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Cancel Booking Functionality
+        const modal = document.getElementById('cancelModal');
+        const confirmBtn = document.getElementById('confirmCancel');
+        const closeBtn = document.getElementById('closeModal');
+        const modalRef = document.getElementById('modal-booking-ref');
+        const toast = document.getElementById('toast');
+        const toastIcon = document.getElementById('toast-icon');
+        const toastMessage = document.getElementById('toast-message');
+        const loadingIndicator = document.getElementById('loading-indicator');
+        
+        let currentBookingId = null;
+        let currentBookingElement = null;
+        
+        // Handle cancel button clicks
+        document.querySelectorAll('.cancel-booking').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                currentBookingId = this.dataset.bookingId;
+                currentBookingElement = this.closest('.booking-item');
+                const bookingRef = this.dataset.bookingRef;
+                modalRef.textContent = `Booking #${bookingRef}`;
+                modal.style.display = 'flex';
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Close modal
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        // Confirm cancellation
+        confirmBtn.addEventListener('click', function() {
+            if (!currentBookingId) return;
+            
+            // Show loading
+            loadingIndicator.style.display = 'block';
+            modal.style.display = 'none';
+            
+            // Send cancel request
+            fetch(`/cancel-booking/${currentBookingId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                loadingIndicator.style.display = 'none';
+                
+                if (data.success) {
+                    showToast('success', data.message);
+                    
+                    // Update the booking status in UI
+                    if (currentBookingElement) {
+                        // Update status badge
+                        const statusBadge = currentBookingElement.querySelector('.booking-status');
+                        statusBadge.className = 'booking-status status-cancelled';
+                        statusBadge.textContent = 'Cancelled';
+                        
+                        // Update data-status attribute
+                        currentBookingElement.dataset.status = 'cancelled';
+                        
+                        // Remove cancel button
+                        const actionsDiv = currentBookingElement.querySelector('.booking-actions');
+                        if (actionsDiv) {
+                            actionsDiv.innerHTML = ''; // Remove cancel button
+                        }
+                        
+                        // Update stats if needed
+                        updateStats();
+                    }
+                    
+                    // Refresh the page after 2 seconds to sync with admin
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                } else {
+                    showToast('error', data.message);
+                }
+            })
+            .catch(error => {
+                loadingIndicator.style.display = 'none';
+                showToast('error', 'An error occurred. Please try again.');
+                console.error('Error:', error);
+            });
+        });
+        
+        // Show toast notification
+        function showToast(type, message) {
+            toast.style.display = 'block';
+            toastMessage.textContent = message;
+            
+            if (type === 'success') {
+                toast.style.borderLeftColor = '#28a745';
+                toastIcon.style.color = '#28a745';
+                toastIcon.className = 'fas fa-check-circle';
+            } else {
+                toast.style.borderLeftColor = '#dc3545';
+                toastIcon.style.color = '#dc3545';
+                toastIcon.className = 'fas fa-exclamation-circle';
+            }
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Update stats after cancellation
+        function updateStats() {
+            // This will be handled by page reload, but we can update UI temporarily
+            const upcomingCount = document.querySelectorAll('.booking-item[data-status="upcoming"]').length;
+            const upcomingStat = document.querySelector('.stat-card:nth-child(2) .stat-info h3');
+            if (upcomingStat) {
+                upcomingStat.textContent = upcomingCount;
+            }
+        }
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+        
+        // Form validation for password
+        const passwordForm = document.getElementById('password-form');
+        if (passwordForm) {
+            passwordForm.addEventListener('submit', function(e) {
+                const newPassword = this.querySelector('input[name="new_password"]').value;
+                const confirmPassword = this.querySelector('input[name="confirm_password"]').value;
+                
+                // Check password match
+                if (newPassword !== confirmPassword) {
+                    e.preventDefault();
+                    alert('New passwords do not match!');
+                    return false;
+                }
+                
+                // Check password strength
+                const hasUpperCase = /[A-Z]/.test(newPassword);
+                const hasLowerCase = /[a-z]/.test(newPassword);
+                const hasNumbers = /\d/.test(newPassword);
+                const hasSpecialChar = /[!@#$%^&*]/.test(newPassword);
+                
+                if (newPassword.length < 8 || !hasUpperCase || !hasLowerCase || !hasNumbers || !hasSpecialChar) {
+                    e.preventDefault();
+                    alert('Password must meet all requirements!');
+                    return false;
+                }
+                
+                return true;
+            });
+        }
+    </script>
+</body>
+</html>

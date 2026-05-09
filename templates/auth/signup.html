@@ -1,0 +1,1169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Car Castle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e31e24;
+            --primary-dark: #c4181e;
+            --secondary-color: #333;
+            --text-color: #555;
+            --light-gray: #f4f4f4;
+            --border-color: #ddd;
+            --success-color: #2ecc71;
+            --error-color: #e31e24;
+            --warning-color: #f39c12;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 40px;
+            width: 500px;
+            max-width: 100%;
+            border-radius: 18px;
+            border-top: 5px solid var(--primary-color);
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            color: var(--primary-color);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: var(--text-color);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: var(--error-color);
+        }
+        
+        .input-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+            z-index: 1;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 45px 14px 45px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            font-size: 15px;
+            transition: var(--transition);
+            background: #fff;
+            color: var(--secondary-color);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(227, 30, 36, 0.1);
+        }
+        
+        input.error, select.error {
+            border-color: var(--error-color);
+        }
+        
+        input.success {
+            border-color: var(--success-color);
+        }
+        
+        .eye-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .eye-toggle:hover {
+            color: var(--primary-color);
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            padding: 25px 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(227, 30, 36, 0.03);
+        }
+        
+        .file-upload i {
+            font-size: 28px;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .file-info {
+            font-size: 13px;
+            color: #777;
+            margin-top: 8px;
+        }
+        
+        .file-name {
+            font-size: 14px;
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .register-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(227, 30, 36, 0.2);
+        }
+        
+        .register-btn:active {
+            transform: translateY(0);
+        }
+        
+        .register-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .signin-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-color);
+            font-size: 15px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .signin-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .signin-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .success-message {
+            color: var(--success-color);
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .hint {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .photo-preview {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        .photo-preview img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-color);
+            margin-top: 10px;
+            object-fit: cover;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            animation: slideDown 0.3s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-success {
+            background-color: rgba(212, 237, 218, 0.9);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: rgba(248, 215, 218, 0.9);
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background-color: rgba(255, 243, 205, 0.9);
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: #eee;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .strength-meter {
+            height: 100%;
+            width: 0%;
+            transition: var(--transition);
+        }
+        
+        .strength-weak { background: var(--error-color); width: 33%; }
+        .strength-medium { background: var(--warning-color); width: 66%; }
+        .strength-strong { background: var(--success-color); width: 100%; }
+        
+        .strength-text {
+            font-size: 12px;
+            color: #777;
+            margin-top: 3px;
+            text-align: right;
+        }
+        
+        .date-input-container {
+            position: relative;
+        }
+        
+        .date-input-container input[type="date"] {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 40px;
+        }
+        
+        .date-input-container::after {
+            content: '\f073';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            pointer-events: none;
+        }
+        
+        .terms {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-color);
+        }
+        
+        .terms input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .terms label {
+            display: inline;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .terms a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 25px;
+                width: 100%;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 24px;
+            }
+            
+            .file-upload {
+                padding: 20px 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+                border-radius: 12px;
+            }
+            
+            .alert {
+                padding: 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="logo">
+                <i class="fas fa-car"></i> Car Castle
+            </div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Join our community and start your journey with us</p>
+        </div>
+        
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}error{% elif message.tags == 'success' %}success{% else %}warning{% endif %}">
+                    <i class="fas fa-{% if message.tags == 'error' %}exclamation-circle{% elif message.tags == 'success' %}check-circle{% else %}info-circle{% endif %}"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <!-- Django Form -->
+        <form method="POST" action="{% url 'signup' %}" enctype="multipart/form-data" id="signupForm" novalidate>
+            {% csrf_token %}
+           
+            <!-- Form Fields -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <div class="input-container">
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="name" name="name" 
+                               value="{{ form_data.name|default:'' }}" 
+                               placeholder="John Doe" 
+                               required
+                               autocomplete="name"
+                               aria-describedby="name-hint">
+                    </div>
+                    <div class="error-message" id="name-error" role="alert"></div>
+                    <div class="hint" id="name-hint">Enter your full legal name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <div class="input-container">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input type="email" id="email" name="email" 
+                               value="{{ form_data.email|default:'' }}" 
+                               placeholder="john@example.com" 
+                               required
+                               autocomplete="email"
+                               aria-describedby="email-hint">
+                    </div>
+                    <div class="error-message" id="email-error" role="alert"></div>
+                    <div class="hint" id="email-hint">We'll never share your email</div>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contact">Contact Number <span class="required">*</span></label>
+                    <div class="input-container">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input type="tel" id="contact" name="contact_no" 
+                               value="{{ form_data.contact_no|default:'' }}" 
+                               placeholder="9876543210" 
+                               required
+                               autocomplete="tel"
+                               maxlength="10"
+                               aria-describedby="contact-hint">
+                    </div>
+                    <div class="error-message" id="contact-error" role="alert"></div>
+                    <div class="hint" id="contact-hint">Enter 10-digit mobile number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                    <div class="input-container date-input-container">
+                        <i class="fas fa-calendar input-icon"></i>
+                        <input type="date" id="dob" name="dob" 
+                               value="{{ form_data.dob|default:'' }}" 
+                               required
+                               aria-describedby="dob-hint"
+                               max="{{ today|date:'Y-m-d' }}">
+                    </div>
+                    <div class="error-message" id="dob-error" role="alert"></div>
+                    <div class="hint" id="dob-hint">Must be 18 years or older</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" 
+                           placeholder="Create a strong password" 
+                           required
+                           autocomplete="new-password"
+                           minlength="6"
+                           aria-describedby="password-strength">
+                    <button type="button" class="eye-toggle" id="togglePassword" aria-label="Toggle password visibility">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="password-strength">
+                    <div class="strength-meter" id="password-strength-meter"></div>
+                </div>
+                <div class="strength-text" id="password-strength-text"></div>
+                <div class="error-message" id="password-error" role="alert"></div>
+                <div class="hint" id="password-hint">Minimum 6 characters with letters and numbers</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="confirmPassword" name="confirm_password" 
+                           placeholder="Re-enter your password" 
+                           required
+                           autocomplete="new-password"
+                           aria-describedby="confirm-password-hint">
+                    <button type="button" class="eye-toggle" id="toggleConfirmPassword" aria-label="Toggle confirm password visibility">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="error-message" id="confirm-password-error" role="alert"></div>
+                <div class="success-message" id="confirm-password-success"></div>
+                <div class="hint" id="confirm-password-hint">Must match the password above</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="profilePhoto">Profile Picture (Optional)</label>
+                <div class="file-upload" id="profileUploadArea" role="button" tabindex="0" aria-label="Upload profile picture">
+                    <i class="fas fa-user-circle"></i>
+                    <div>Click or drag to upload profile picture</div>
+                    <div class="file-info">JPG, PNG • Max 2MB • Optional</div>
+                    <input type="file" id="profilePhoto" name="profile_picture" 
+                           accept="image/*" 
+                           style="display: none;"
+                           aria-describedby="profile-hint">
+                </div>
+                <div class="photo-preview" id="profilePreview">
+                    <div>Profile Preview:</div>
+                    <img id="profilePreviewImage" src="" alt="Profile Preview">
+                </div>
+                <div class="hint" id="profile-hint">Recommended: Square image, 500x500 pixels</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="licensePhoto">License Picture <span class="required">*</span></label>
+                <div class="file-upload" id="licenseUploadArea" role="button" tabindex="0" aria-label="Upload license picture">
+                    <i class="fas fa-id-card"></i>
+                    <div>Click or drag to upload license</div>
+                    <div class="file-info">JPG, PNG, PDF • Max 5MB • Required</div>
+                    <input type="file" id="licensePhoto" name="license_photo" 
+                           accept="image/*,.pdf" 
+                           style="display: none;"
+                           required
+                           aria-describedby="license-hint">
+                </div>
+                <div class="file-name" id="licenseFileName"></div>
+                <div class="error-message" id="license-error" role="alert"></div>
+                <div class="hint" id="license-hint">Upload a clear photo/scan of your valid government-issued license</div>
+            </div>
+            
+            <div class="terms">
+                <input type="checkbox" id="terms" name="terms" required>
+                <label for="terms">
+                    I agree to the <a href="/terms/" target="_blank">Terms of Service</a> and <a href="/terms" target="_blank">Privacy Policy</a> <span class="required">*</span>
+                </label>
+                <div class="error-message" id="terms-error" role="alert"></div>
+            </div>
+            
+            <button type="submit" class="register-btn" id="submitBtn">
+                <i class="fas fa-user-plus"></i> Create Account
+            </button>
+            
+            <div class="signin-link">
+                Already have an account? <a href="{% url 'signin' %}">Sign in here</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const form = document.getElementById('signupForm');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const contactInput = document.getElementById('contact');
+            const dobInput = document.getElementById('dob');
+            const passwordInput = document.getElementById('password');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const profilePhotoInput = document.getElementById('profilePhoto');
+            const licensePhotoInput = document.getElementById('licensePhoto');
+            const profileUploadArea = document.getElementById('profileUploadArea');
+            const licenseUploadArea = document.getElementById('licenseUploadArea');
+            const profilePreview = document.getElementById('profilePreview');
+            const profilePreviewImage = document.getElementById('profilePreviewImage');
+            const licenseFileName = document.getElementById('licenseFileName');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+            const termsCheckbox = document.getElementById('terms');
+            const submitBtn = document.getElementById('submitBtn');
+            const passwordStrengthMeter = document.getElementById('password-strength-meter');
+            const passwordStrengthText = document.getElementById('password-strength-text');
+            
+            // Track field states for validation
+            const fieldStates = {
+                name: { touched: false, valid: false },
+                email: { touched: false, valid: false },
+                contact: { touched: false, valid: false },
+                dob: { touched: false, valid: false },
+                password: { touched: false, valid: false },
+                confirmPassword: { touched: false, valid: false },
+                license: { touched: false, valid: false },
+                terms: { touched: false, valid: false }
+            };
+            
+            // Set max date for DOB (18 years ago)
+            const today = new Date();
+            const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+            dobInput.max = maxDate.toISOString().split('T')[0];
+            
+            // Event Listeners for File Uploads
+            profileUploadArea.addEventListener('click', () => profilePhotoInput.click());
+            licenseUploadArea.addEventListener('click', () => {
+                licensePhotoInput.click();
+                fieldStates.license.touched = true;
+            });
+            
+            // File input change events
+            profilePhotoInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    handleProfileFile(this.files[0]);
+                }
+            });
+            
+            licensePhotoInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    handleLicenseFile(this.files[0]);
+                    fieldStates.license.touched = true;
+                    validateLicense();
+                }
+            });
+            
+            function handleProfileFile(file) {
+                if (!validateImageFile(file, 2)) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePreviewImage.src = e.target.result;
+                    profilePreview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+                
+                profileUploadArea.innerHTML = `
+                    <i class="fas fa-check-circle" style="color:var(--success-color);"></i>
+                    <div>Profile picture selected</div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-info">Click to change</div>
+                `;
+            }
+            
+            function handleLicenseFile(file) {
+                if (!validateLicenseFile(file)) return;
+                
+                licenseFileName.textContent = file.name;
+                licenseFileName.style.display = 'block';
+                hideError(document.getElementById('license-error'));
+                
+                licenseUploadArea.innerHTML = `
+                    <i class="fas fa-check-circle" style="color:var(--success-color);"></i>
+                    <div>License file selected</div>
+                    <div class="file-name">${file.name}</div>
+                    <div class="file-info">Click to change</div>
+                `;
+            }
+            
+            function validateImageFile(file, maxSizeMB) {
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+                const maxSize = maxSizeMB * 1024 * 1024;
+                
+                if (!validTypes.includes(file.type)) {
+                    showError(document.getElementById('license-error'), 'Invalid file type. Please upload JPG, PNG, or GIF image.');
+                    return false;
+                }
+                
+                if (file.size > maxSize) {
+                    showError(document.getElementById('license-error'), `File size too large. Maximum size is ${maxSizeMB}MB.`);
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            function validateLicenseFile(file) {
+                const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf'];
+                const maxSize = 5 * 1024 * 1024; // 5MB
+                
+                if (!validTypes.includes(file.type)) {
+                    showError(document.getElementById('license-error'), 'Invalid file type. Please upload JPG, PNG, or PDF file.');
+                    return false;
+                }
+                
+                if (file.size > maxSize) {
+                    showError(document.getElementById('license-error'), 'File size too large. Maximum size is 5MB.');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            // Password visibility toggle
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+                this.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+            });
+            
+            toggleConfirmPasswordBtn.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+                this.setAttribute('aria-label', type === 'password' ? 'Show password' : 'Hide password');
+            });
+            
+            // Real-time validation with touch tracking
+            nameInput.addEventListener('blur', function() {
+                fieldStates.name.touched = true;
+                validateName();
+            });
+            
+            emailInput.addEventListener('blur', function() {
+                fieldStates.email.touched = true;
+                validateEmail();
+            });
+            
+            contactInput.addEventListener('blur', function() {
+                fieldStates.contact.touched = true;
+                validateContact();
+            });
+            
+            // Simple contact input - only allow digits
+            contactInput.addEventListener('input', function(e) {
+                // Only allow digits
+                this.value = this.value.replace(/\D/g, '');
+                
+                // Limit to 10 digits
+                if (this.value.length > 10) {
+                    this.value = this.value.slice(0, 10);
+                }
+                
+                // Show error only if field is touched and has content
+                if (fieldStates.contact.touched && this.value) {
+                    validateContact();
+                }
+            });
+            
+            dobInput.addEventListener('change', function() {
+                fieldStates.dob.touched = true;
+                validateDOB();
+            });
+            
+            passwordInput.addEventListener('blur', function() {
+                fieldStates.password.touched = true;
+                validatePassword();
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                // Always update password strength meter
+                updatePasswordStrength();
+                
+                // Show error only if field is touched
+                if (fieldStates.password.touched) {
+                    validatePassword();
+                }
+                
+                // Validate confirm password if it has content
+                if (confirmPasswordInput.value) {
+                    validateConfirmPassword();
+                }
+            });
+            
+            confirmPasswordInput.addEventListener('blur', function() {
+                fieldStates.confirmPassword.touched = true;
+                validateConfirmPassword();
+            });
+            
+            confirmPasswordInput.addEventListener('input', function() {
+                // Show error only if field is touched
+                if (fieldStates.confirmPassword.touched) {
+                    validateConfirmPassword();
+                }
+            });
+            
+            termsCheckbox.addEventListener('change', function() {
+                fieldStates.terms.touched = true;
+                validateTerms();
+            });
+            
+            // Password strength meter
+            function updatePasswordStrength() {
+                const password = passwordInput.value;
+                let strength = 0;
+                let text = '';
+                let meterClass = '';
+                
+                if (password.length >= 6) strength++;
+                if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+                if (password.match(/\d/)) strength++;
+                if (password.match(/[^a-zA-Z\d]/)) strength++;
+                
+                switch(strength) {
+                    case 0:
+                        text = '';
+                        meterClass = '';
+                        break;
+                    case 1:
+                        text = 'Weak';
+                        meterClass = 'strength-weak';
+                        break;
+                    case 2:
+                        text = 'Fair';
+                        meterClass = 'strength-medium';
+                        break;
+                    case 3:
+                        text = 'Good';
+                        meterClass = 'strength-medium';
+                        break;
+                    case 4:
+                        text = 'Strong';
+                        meterClass = 'strength-strong';
+                        break;
+                }
+                
+                passwordStrengthMeter.className = 'strength-meter ' + meterClass;
+                passwordStrengthText.textContent = text;
+            }
+            
+            // Validation functions
+            function validateName() {
+                const name = nameInput.value.trim();
+                const nameError = document.getElementById('name-error');
+                
+                if (!name) {
+                    if (fieldStates.name.touched) {
+                        showError(nameError, 'Full name is required');
+                        nameInput.classList.add('error');
+                    }
+                    fieldStates.name.valid = false;
+                    return false;
+                } else if (name.length < 2) {
+                    if (fieldStates.name.touched) {
+                        showError(nameError, 'Name must be at least 2 characters');
+                        nameInput.classList.add('error');
+                    }
+                    fieldStates.name.valid = false;
+                    return false;
+                } else {
+                    hideError(nameError);
+                    nameInput.classList.remove('error');
+                    fieldStates.name.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateEmail() {
+                const email = emailInput.value.trim();
+                const emailError = document.getElementById('email-error');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!email) {
+                    if (fieldStates.email.touched) {
+                        showError(emailError, 'Email address is required');
+                        emailInput.classList.add('error');
+                    }
+                    fieldStates.email.valid = false;
+                    return false;
+                } else if (!emailRegex.test(email)) {
+                    if (fieldStates.email.touched) {
+                        showError(emailError, 'Please enter a valid email address');
+                        emailInput.classList.add('error');
+                    }
+                    fieldStates.email.valid = false;
+                    return false;
+                } else {
+                    hideError(emailError);
+                    emailInput.classList.remove('error');
+                    fieldStates.email.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateContact() {
+                let contact = contactInput.value.trim();
+                const contactError = document.getElementById('contact-error');
+                
+                if (!contact) {
+                    if (fieldStates.contact.touched) {
+                        showError(contactError, 'Contact number is required');
+                        contactInput.classList.add('error');
+                    }
+                    fieldStates.contact.valid = false;
+                    return false;
+                } else if (contact.length !== 10) {
+                    if (fieldStates.contact.touched) {
+                        showError(contactError, 'Contact number must be exactly 10 digits');
+                        contactInput.classList.add('error');
+                    }
+                    fieldStates.contact.valid = false;
+                    return false;
+                } else if (!/^\d{10}$/.test(contact)) {
+                    if (fieldStates.contact.touched) {
+                        showError(contactError, 'Please enter only numbers');
+                        contactInput.classList.add('error');
+                    }
+                    fieldStates.contact.valid = false;
+                    return false;
+                } else {
+                    hideError(contactError);
+                    contactInput.classList.remove('error');
+                    contactInput.classList.add('success');
+                    fieldStates.contact.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateDOB() {
+                const dob = new Date(dobInput.value);
+                const today = new Date();
+                const minAgeDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+                const dobError = document.getElementById('dob-error');
+                
+                if (!dobInput.value) {
+                    if (fieldStates.dob.touched) {
+                        showError(dobError, 'Date of birth is required');
+                        dobInput.classList.add('error');
+                    }
+                    fieldStates.dob.valid = false;
+                    return false;
+                } else if (dob > minAgeDate) {
+                    if (fieldStates.dob.touched) {
+                        showError(dobError, 'You must be at least 18 years old');
+                        dobInput.classList.add('error');
+                    }
+                    fieldStates.dob.valid = false;
+                    return false;
+                } else {
+                    hideError(dobError);
+                    dobInput.classList.remove('error');
+                    fieldStates.dob.valid = true;
+                    return true;
+                }
+            }
+            
+            function validatePassword() {
+                const password = passwordInput.value;
+                const passwordError = document.getElementById('password-error');
+                
+                if (!password) {
+                    if (fieldStates.password.touched) {
+                        showError(passwordError, 'Password is required');
+                        passwordInput.classList.add('error');
+                    }
+                    fieldStates.password.valid = false;
+                    return false;
+                } else if (password.length < 6) {
+                    if (fieldStates.password.touched) {
+                        showError(passwordError, 'Password must be at least 6 characters');
+                        passwordInput.classList.add('error');
+                    }
+                    fieldStates.password.valid = false;
+                    return false;
+                } else {
+                    hideError(passwordError);
+                    passwordInput.classList.remove('error');
+                    fieldStates.password.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateConfirmPassword() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const confirmError = document.getElementById('confirm-password-error');
+                const confirmSuccess = document.getElementById('confirm-password-success');
+                
+                if (!confirmPassword) {
+                    if (fieldStates.confirmPassword.touched) {
+                        showError(confirmError, 'Please confirm your password');
+                        confirmPasswordInput.classList.add('error');
+                        hideSuccess(confirmSuccess);
+                    }
+                    fieldStates.confirmPassword.valid = false;
+                    return false;
+                } else if (password !== confirmPassword) {
+                    if (fieldStates.confirmPassword.touched) {
+                        showError(confirmError, 'Passwords do not match');
+                        confirmPasswordInput.classList.add('error');
+                        hideSuccess(confirmSuccess);
+                    }
+                    fieldStates.confirmPassword.valid = false;
+                    return false;
+                } else {
+                    hideError(confirmError);
+                    showSuccess(confirmSuccess, 'Passwords match!');
+                    confirmPasswordInput.classList.remove('error');
+                    confirmPasswordInput.classList.add('success');
+                    fieldStates.confirmPassword.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateTerms() {
+                const termsError = document.getElementById('terms-error');
+                if (!termsCheckbox.checked) {
+                    if (fieldStates.terms.touched) {
+                        showError(termsError, 'You must agree to the terms and conditions');
+                    }
+                    fieldStates.terms.valid = false;
+                    return false;
+                } else {
+                    hideError(termsError);
+                    fieldStates.terms.valid = true;
+                    return true;
+                }
+            }
+            
+            function validateLicense() {
+                const licenseError = document.getElementById('license-error');
+                if (!licensePhotoInput.files || !licensePhotoInput.files[0]) {
+                    if (fieldStates.license.touched) {
+                        showError(licenseError, 'License picture is required');
+                    }
+                    fieldStates.license.valid = false;
+                    return false;
+                }
+                hideError(licenseError);
+                fieldStates.license.valid = true;
+                return true;
+            }
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Mark all fields as touched on submit
+                Object.keys(fieldStates).forEach(key => {
+                    fieldStates[key].touched = true;
+                });
+                
+                // Validate all fields
+                const isNameValid = validateName();
+                const isEmailValid = validateEmail();
+                const isContactValid = validateContact();
+                const isDOBValid = validateDOB();
+                const isPasswordValid = validatePassword();
+                const isConfirmPasswordValid = validateConfirmPassword();
+                const isLicenseValid = validateLicense();
+                const isTermsValid = validateTerms();
+                
+                if (isNameValid && isEmailValid && isContactValid && isDOBValid && 
+                    isPasswordValid && isConfirmPasswordValid && isLicenseValid && isTermsValid) {
+                    
+                    // NO +91 formatting needed - just submit as is
+                    
+                    // Add loading state
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+                    submitBtn.disabled = true;
+                    
+                    // Submit the form
+                    this.submit();
+                } else {
+                    // Scroll to first error
+                    const firstError = document.querySelector('.error-message[style*="block"]');
+                    if (firstError) {
+                        firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        // If no error messages are shown but validation failed, show first invalid field
+                        const invalidInput = document.querySelector('input.error');
+                        if (invalidInput) {
+                            invalidInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                }
+            });
+            
+            // Helper functions
+            function showError(element, message) {
+                if (element) {
+                    element.textContent = message;
+                    element.style.display = 'block';
+                }
+            }
+            
+            function hideError(element) {
+                if (element) {
+                    element.style.display = 'none';
+                }
+            }
+            
+            function showSuccess(element, message) {
+                if (element) {
+                    element.textContent = message;
+                    element.style.display = 'block';
+                }
+            }
+            
+            function hideSuccess(element) {
+                if (element) {
+                    element.style.display = 'none';
+                }
+            }
+            
+            // Auto-hide messages after 5 seconds
+            setTimeout(function() {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(alert => {
+                    alert.style.opacity = '0';
+                    setTimeout(() => alert.style.display = 'none', 300);
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

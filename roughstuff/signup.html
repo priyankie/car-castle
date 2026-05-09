@@ -1,0 +1,544 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Create Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .card {
+            background: #fff;
+            padding: 40px;
+            width: 480px;
+            max-width: 100%;
+            border-radius: 18px;
+            border-top: 5px solid #e31e24;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .input-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            font-size: 16px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 45px 14px 45px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #e31e24;
+            box-shadow: 0 0 0 2px rgba(227, 30, 36, 0.1);
+        }
+        
+        .eye-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-upload {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #e31e24;
+            background-color: rgba(227, 30, 36, 0.02);
+        }
+        
+        .file-upload i {
+            font-size: 24px;
+            color: #e31e24;
+            margin-bottom: 10px;
+        }
+        
+        .file-info {
+            font-size: 13px;
+            color: #777;
+            margin-top: 8px;
+        }
+        
+        .required {
+            color: #e31e24;
+        }
+        
+        .register-btn {
+            width: 100%;
+            padding: 16px;
+            background: #e31e24;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .register-btn:hover {
+            background: #c4181e;
+        }
+        
+        .signin-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .signin-link a {
+            color: #e31e24;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .signin-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: #e31e24;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #2ecc71;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .license-note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .photo-preview {
+            display: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .photo-preview img {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 8px;
+            border: 2px solid #e31e24;
+            margin-top: 10px;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 25px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Create Account</h2>
+        
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <!-- Django Form -->
+        <form method="POST" action="{% url 'signup' %}" enctype="multipart/form-data" id="signupForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="name">Full Name <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="error-message" id="name-error">Please enter your full name</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-envelope input-icon"></i>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+                <div class="error-message" id="email-error">Please enter a valid email address</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="contact">Contact Number <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-phone input-icon"></i>
+                    <input type="tel" id="contact" name="contact_no" placeholder="Enter your contact number" required>
+                </div>
+                <div class="error-message" id="contact-error">Please enter a valid contact number</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="dob">Date of Birth <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-calendar input-icon"></i>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+                <div class="error-message" id="dob-error">Please enter your date of birth</div>
+            </div>
+            
+          
+            
+            <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                    <button type="button" class="eye-toggle" id="togglePassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="error-message" id="password-error">Password must be at least 6 characters</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="confirmPassword" name="confirm_password" placeholder="Confirm your password" required>
+                    <button type="button" class="eye-toggle" id="toggleConfirmPassword">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <div class="error-message" id="confirm-password-error">Passwords do not match</div>
+                <div class="success-message" id="confirm-password-success">Passwords match!</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="profilePhoto">Profile Picture</label>
+                <div class="file-upload" id="profileUploadArea">
+                    <i class="fas fa-user-circle"></i>
+                    <div>Click to upload your profile picture</div>
+                    <div class="file-info">Optional - Supported formats: JPG, PNG (Max size: 2MB)</div>
+                    <input type="file" id="profilePhoto" name="profile_picture" accept="image/*" style="display: none;">
+                </div>
+                <div class="photo-preview" id="profilePreview">
+                    <div>Profile Preview:</div>
+                    <img id="profilePreviewImage" src="" alt="Profile Preview">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="licensePhoto">License Picture <span class="required">*</span></label>
+                <div class="file-upload" id="licenseUploadArea">
+                    <i class="fas fa-id-card"></i>
+                    <div>Click to upload your license picture</div>
+                    <div class="file-info">Required for verification - JPG, PNG, PDF (Max size: 5MB)</div>
+                    <input type="file" id="licensePhoto" name="license_photo" accept="image/*,.pdf" style="display: none;" required>
+                </div>
+                <div class="error-message" id="license-error">Please upload a license picture</div>
+                <div class="license-note">A valid government-issued license is required for account verification</div>
+            </div>
+            
+            <button type="submit" class="register-btn">Register</button>
+            
+            <div class="signin-link">
+                Already a customer? <a href="{% url 'signin' %}">Sign in here</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // DOM Elements
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const contactInput = document.getElementById('contact');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const profilePhotoInput = document.getElementById('profilePhoto');
+        const licensePhotoInput = document.getElementById('licensePhoto');
+        const profileUploadArea = document.getElementById('profileUploadArea');
+        const licenseUploadArea = document.getElementById('licenseUploadArea');
+        const profilePreview = document.getElementById('profilePreview');
+        const profilePreviewImage = document.getElementById('profilePreviewImage');
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+        const signupForm = document.getElementById('signupForm');
+        const confirmPasswordSuccess = document.getElementById('confirm-password-success');
+        
+        // Event Listeners
+        profileUploadArea.addEventListener('click', () => {
+            profilePhotoInput.click();
+        });
+        
+        profilePhotoInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    profilePreviewImage.src = e.target.result;
+                    profilePreview.style.display = 'block';
+                };
+                
+                reader.readAsDataURL(file);
+                
+                profileUploadArea.innerHTML = `
+                    <i class="fas fa-check-circle" style="color:#2ecc71;"></i>
+                    <div>${file.name}</div>
+                    <div class="file-info">Click to change profile picture</div>
+                `;
+            }
+        });
+        
+        licenseUploadArea.addEventListener('click', () => {
+            licensePhotoInput.click();
+        });
+        
+        licensePhotoInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                const fileName = this.files[0].name;
+                licenseUploadArea.innerHTML = `
+                    <i class="fas fa-check-circle" style="color:#2ecc71;"></i>
+                    <div>${fileName}</div>
+                    <div class="file-info">Click to change license file</div>
+                `;
+                hideError(document.getElementById('license-error'));
+            }
+        });
+        
+        // Password visibility toggle
+        togglePasswordBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+        
+        toggleConfirmPasswordBtn.addEventListener('click', function() {
+            const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            confirmPasswordInput.setAttribute('type', type);
+            this.innerHTML = type === 'password' ? '<i class="far fa-eye"></i>' : '<i class="far fa-eye-slash"></i>';
+        });
+        
+        // Confirm password validation
+        confirmPasswordInput.addEventListener('input', function() {
+            if (passwordInput.value && confirmPasswordInput.value) {
+                if (passwordInput.value !== confirmPasswordInput.value) {
+                    showError(document.getElementById('confirm-password-error'), 'Passwords do not match');
+                    hideSuccess(confirmPasswordSuccess);
+                } else {
+                    hideError(document.getElementById('confirm-password-error'));
+                    showSuccess(confirmPasswordSuccess, 'Passwords match!');
+                }
+            }
+        });
+        
+        // Form validation before submission
+        signupForm.addEventListener('submit', function(e) {
+            if (!validateForm()) {
+                e.preventDefault(); // Stop form submission if validation fails
+            }
+            // If validation passes, form will submit to Django
+        });
+        
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            // Name validation
+            if (!nameInput.value.trim()) {
+                showError(document.getElementById('name-error'), 'Please enter your full name');
+                isValid = false;
+            } else {
+                hideError(document.getElementById('name-error'));
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
+                showError(document.getElementById('email-error'), 'Please enter a valid email address');
+                isValid = false;
+            } else {
+                hideError(document.getElementById('email-error'));
+            }
+            
+            // Contact validation
+            const contactRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            if (!contactInput.value.trim() || !contactRegex.test(contactInput.value.replace(/\D/g, ''))) {
+                showError(document.getElementById('contact-error'), 'Please enter a valid contact number');
+                isValid = false;
+            } else {
+                hideError(document.getElementById('contact-error'));
+            }
+            
+            // Password validation
+            if (!passwordInput.value || passwordInput.value.length < 6) {
+                showError(document.getElementById('password-error'), 'Password must be at least 6 characters');
+                isValid = false;
+            } else {
+                hideError(document.getElementById('password-error'));
+            }
+            
+            // Confirm password validation
+            if (!confirmPasswordInput.value) {
+                showError(document.getElementById('confirm-password-error'), 'Please confirm your password');
+                isValid = false;
+            } else if (passwordInput.value !== confirmPasswordInput.value) {
+                showError(document.getElementById('confirm-password-error'), 'Passwords do not match');
+                isValid = false;
+            } else {
+                hideError(document.getElementById('confirm-password-error'));
+            }
+            
+            // License file validation
+            if (!licensePhotoInput.files || !licensePhotoInput.files[0]) {
+                showError(document.getElementById('license-error'), 'Please upload a license picture');
+                isValid = false;
+            } else {
+                // Check file size (5MB max)
+                const fileSize = licensePhotoInput.files[0].size / 1024 / 1024; // in MB
+                if (fileSize > 5) {
+                    showError(document.getElementById('license-error'), 'License file size must be less than 5MB');
+                    isValid = false;
+                } else {
+                    hideError(document.getElementById('license-error'));
+                }
+            }
+            
+            return isValid;
+        }
+        
+        // Helper functions for error/success messages
+        function showError(element, message) {
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+        }
+        
+        function hideError(element) {
+            if (element) {
+                element.style.display = 'none';
+            }
+        }
+        
+        function showSuccess(element, message) {
+            if (element) {
+                element.textContent = message;
+                element.style.display = 'block';
+            }
+        }
+        
+        function hideSuccess(element) {
+            if (element) {
+                element.style.display = 'none';
+            }
+        }
+        
+        // Auto-hide messages after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

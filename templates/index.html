@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+{% load static %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="static/images/favicon.ico">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>car castle | A Car rental website</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="static/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+   <link rel="stylesheet" href="static/css/fontawesome.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/owl.css">
+
+    <style>
+        /* Top Message Styles */
+        .top-message {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .top-message.error {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+        
+        .top-message i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .top-message .close-top {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+        
+        .top-message .close-top:hover {
+            opacity: 1;
+        }
+
+        /* Search Widget Styles - Same as Fleet Page */
+        .cr-search-widget {
+            --cr-red: #e63946;
+            --cr-dark-red: #c41e3a;
+            --cr-gold: #ffd700;
+            --cr-white: #ffffff;
+            --cr-light-gray: #f8f9fa;
+            --cr-dark: #1e1e2f;
+            
+            background: linear-gradient(145deg, #ffffff 0%, #fff5f5 100%);
+            padding: 40px 30px;
+            border-radius: 50px 50px 50px 50px;
+            box-shadow: 0 30px 60px rgba(230, 57, 70, 0.25), 0 10px 20px rgba(0,0,0,0.1);
+            font-family: 'Poppins', sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            border: 1px solid rgba(230, 57, 70, 0.3);
+            position: relative;
+            z-index: 1000;
+            overflow: visible;
+            backdrop-filter: blur(10px);
+        }
+
+        .cr-search-widget::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(230,57,70,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .cr-search-widget::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #e63946, #ffd700, #e63946, transparent);
+            animation: shimmer 3s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .cr-search-widget h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+
+        .cr-search-widget h3 i {
+            background: linear-gradient(135deg, #e63946, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 10px;
+        }
+
+        .cr-search-widget h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #e63946, #ffd700, #e63946);
+            border-radius: 4px;
+            animation: widthPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes widthPulse {
+            0%, 100% { width: 100px; opacity: 0.8; }
+            50% { width: 150px; opacity: 1; }
+        }
+
+        .cr-search-form {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .cr-field {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            z-index: 1002;
+        }
+
+        .cr-field label {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e63946;
+            font-size: 18px;
+            z-index: 1003;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .cr-field input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 3px solid rgba(230, 57, 70, 0.2);
+            border-radius: 60px;
+            font-size: 16px;
+            color: #333;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255,255,255,0.95);
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.1);
+            position: relative;
+            z-index: 1002;
+        }
+
+        .cr-field input:focus {
+            border-color: #e63946;
+            outline: none;
+            background: #ffffff;
+            box-shadow: 0 20px 30px rgba(230, 57, 70, 0.2);
+            transform: scale(1.02) translateY(-3px);
+            padding-left: 60px;
+        }
+
+        .cr-field input:focus + label {
+            transform: translateY(-50%) scale(1.1);
+            color: #ffd700;
+        }
+
+        .cr-field input::placeholder {
+            color: #999;
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        .cr-btn {
+            background: linear-gradient(135deg, #e63946, #c41e3a, #e63946);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.4);
+            border: 2px solid rgba(255,255,255,0.3);
+            min-width: 180px;
+            animation: gradientShift 3s ease infinite;
+            z-index: 1000;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .cr-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .cr-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 40px rgba(230, 57, 70, 0.5);
+        }
+
+        .cr-btn:hover::before {
+            left: 100%;
+        }
+
+        .cr-btn i {
+            margin-right: 10px;
+            font-size: 18px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        /* Search Suggestions - FIXED VISIBILITY */
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            z-index: 9999 !important;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 10px;
+            display: none;
+            border: 3px solid rgba(230, 57, 70, 0.3);
+            backdrop-filter: blur(10px);
+            width: 100%;
+        }
+
+        .search-suggestions.active {
+            display: block;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .suggestion-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            color: #333;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(230, 57, 70, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: white;
+            z-index: 10000;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, #e63946, #ffd700);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+            z-index: 10001;
+        }
+
+        .suggestion-item:hover {
+            background: linear-gradient(90deg, #fff5f5, #ffffff);
+            padding-left: 35px;
+        }
+
+        .suggestion-item:hover::before {
+            transform: scaleY(1);
+        }
+
+        .suggestion-item i:first-child {
+            color: #e63946;
+            margin-right: 15px;
+            font-size: 20px;
+            animation: carMove 2s ease infinite;
+        }
+
+        @keyframes carMove {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .suggestion-item strong {
+            font-size: 16px;
+            color: #1e1e2f;
+        }
+
+        .suggestion-item small {
+            color: #666;
+            font-size: 13px;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .suggestion-item .price-tag {
+            background: linear-gradient(135deg, #e63946, #ffd700);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 15px;
+            box-shadow: 0 5px 10px rgba(230, 57, 70, 0.3);
+            white-space: nowrap;
+        }
+
+        /* Top Models Section - Fixed Image Sizes */
+        .services .service-item {
+            height: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .services .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(230,57,70,0.15);
+        }
+
+        .services .service-item .services-item-image {
+            display: block;
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .services .service-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .services .service-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .services .service-item .down-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .services .service-item .down-content h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .services .service-item .down-content h4 a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .services .service-item .down-content h4 a:hover {
+            color: #e63946;
+        }
+
+        .services .service-item .down-content p {
+            color: #e63946;
+            font-weight: 600;
+            margin-top: 5px;
+            font-size: 1.1rem;
+        }
+
+        /* Other existing styles */
+        .efb-benefits-section {
+            --brand-red: #e31e24;
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .efb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px 30px;
+            justify-items: center;
+        }
+
+        .efb-benefit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .efb-benefit:hover {
+            transform: translateY(-5px);
+        }
+
+        .efb-circle-outer {
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            border: 1px solid var(--brand-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            box-sizing: border-box;
+        }
+
+        .efb-image-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .efb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .efb-title {
+            color: #1a1a1a;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        @media (max-width: 768px) {
+            .efb-grid { grid-template-columns: repeat(2, 1fr); }
+            .efb-circle-outer { width: 120px; height: 120px; padding: 7px; }
+            .efb-title { font-size: 0.9rem; }
+            
+            .services .service-item .services-item-image {
+                height: 180px;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- ***** Preloader Start ***** -->
+    <div id="preloader">
+        <div class="jumper">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>  
+    <!-- ***** Preloader End ***** -->
+    
+    {% include 'header.html' %}
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="top-message {% if message.tags == 'error' %}error{% endif %}">
+            <i class="fas {% if message.tags == 'error' %}fa-exclamation-triangle{% else %}fa-check-circle{% endif %}"></i>
+            {{ message }}
+            <button class="close-top" onclick="this.parentElement.remove()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        {% endfor %}
+    {% endif %} 
+
+    <!-- Page Content -->
+    <!-- Banner Starts Here -->
+    <div class="banner header-text">
+      <div class="owl-banner owl-carousel">
+        <div class="banner-item-01">
+          <div class="text-content">
+            <h4>Find your car today!</h4>
+            <h2> key to your next 
+              adventure.</h2>
+          </div>
+        </div>
+        <div class="banner-item-02">
+          <div class="text-content">
+            <h4>Freedom, on four wheels</h4>
+            <h2>We handle the car, you handle the memories.</h2>
+          </div>
+        </div>
+        <div class="banner-item-03">
+          <div class="text-content">
+            <h4>Get in. Go. Enjoy the ride.</h4>
+            <h2>Built for the journey, wherever it leads.</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <br/><br/><br/>
+
+    <!-- Banner Ends Here -->
+    
+    <!-- ATTRACTIVE SEARCH BAR - Same as Fleet Page -->
+    <!-- <div class="container">
+        <div class="cr-search-widget">
+            <h3 class="text-center">
+                <i class="fas fa-search"></i> Find Your Perfect Car
+            </h3>
+            <form class="cr-search-form" method="GET" action="{% url 'fleet' %}" id="searchForm">
+                <div class="cr-field">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        id="searchInput"
+                        placeholder="Search by car name or type..." 
+                        value="{{ request.GET.search|default:'' }}"
+                        autocomplete="off"
+                    />
+                    <label for="searchInput"><i class="fas fa-car"></i></label>
+                    <div class="search-suggestions" id="suggestionsBox"></div>
+                </div>
+
+                <button type="submit" class="cr-btn">
+                    <i class="fas fa-search"></i> Search Now
+                </button>
+            </form>
+        </div>
+    </div> -->
+
+    <br/>
+
+    <!-- Elegant Floating Benefits Bar: Starts Here -->
+    <div class="efb-benefits-section">
+        <div class="efb-grid">
+            <!-- Row 1 -->
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/affordable.png" class="efb-img" alt="Affordable">
+                    </div>
+                </div>
+                <div class="efb-title">Affordable</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/timesaving.png" class="efb-img" alt="Time-Saving">
+                    </div>
+                </div>
+                <div class="efb-title">Time-Saving</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/private.png" class="efb-img" alt="Private">
+                    </div>
+                </div>
+                <div class="efb-title">Private</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/Trustworthy.jpg" class="efb-img" alt="Trustworthy">
+                    </div>
+                </div>
+                <div class="efb-title">Trustworthy</div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/24-7 Support.png" class="efb-img" alt="Support">
+                    </div>
+                </div>
+                <div class="efb-title">24/7 Support</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/user friendly.png" class="efb-img" alt="Sanitized">
+                    </div>
+                </div>
+                <div class="efb-title">User friendly</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/Fuel Efficient.jpg" class="efb-img" alt="Eco">
+                    </div>
+                </div>
+                <div class="efb-title">Fuel Efficient</div>
+            </div>
+
+            <div class="efb-benefit">
+                <div class="efb-circle-outer">
+                    <div class="efb-image-container">
+                        <img src="static/images/Easy Returns.jpg" class="efb-img" alt="Easy">
+                    </div>
+                </div>
+                <div class="efb-title">Easy Return</div>
+            </div>
+        </div>
+    </div>
+    <!-- Elegant Floating Benefits Bar: Ends Here -->
+
+    <br/><br/><br/><br/>
+
+    <!-- TOP MODELS Section - Dynamically Loaded from Database -->
+    <div class="best-features">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-heading">
+                        <h2>OUR TOP MODELS</h2>
+                        <a href="{% url 'fleet' %}">View More <i class="fa fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="services" style="background-image: url(static/images/other-image-fullscren-1-1920x900.jpg);">
+        <div class="container">
+            <div class="row">
+                {% if latest_cars %}
+                    {% for car in latest_cars|slice:":6" %}
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a href="{% url 'car_detail' car.id %}" class="services-item-image">
+                                {% if car.photo %}
+                                    <img src="{{ car.photo.url }}" alt="{{ car.name }}">
+                                {% else %}
+                                    <img src="{% static 'images/default-car.jpg' %}" alt="{{ car.name }}">
+                                {% endif %}
+                            </a>
+                            <div class="down-content">
+                                <h4><a href="{% url 'car_detail' car.id %}">{{ car.name }}</a></h4>
+                                <p>₹{{ car.rent_per_hour }}/hour</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- Fallback static cars if no database cars -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a class="services-item-image">
+                                <img src="static/images/1920car3.jpg" class="img-fluid" alt="Cevrolet Corvette">
+                            </a>
+                            <div class="down-content">
+                                <h4><a>Cevrolet Corvette</a></h4>
+                                <!-- <p>₹2,500/hour</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a class="services-item-image">
+                                <img src="static/images/1920x1080.jpg" class="img-fluid" alt="Mercedes Benz">
+                            </a>
+                            <div class="down-content">
+                                <h4><a>Mercedes Benz SL-Class</a></h4>
+                                <!-- <p>₹3,000/hour</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a  class="services-item-image">
+                                <img src="static/images/2019 BMW M850i Convertible.avif" class="img-fluid" alt="BMW 8 Series">
+                            </a>
+                            <div class="down-content">
+                                <h4><a >BMW 8 Series 2019</a></h4>
+                                <!-- <p>₹2,500/hour</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a  class="services-item-image">
+                                <img src="static/images/im3.jpg" class="img-fluid" alt="Lamborghini">
+                            </a>
+                            <div class="down-content">
+                                <h4><a>Lamborghini Aventador</a></h4>
+                                <!-- <p>₹8,000/hour</p> -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a  class="services-item-image">
+                                <img src="static/images/im2.jpg" class="img-fluid" alt="Aston Martin">
+                            </a>
+                            <div class="down-content">
+                                <h4><a >Aston Martin DBC</a></h4>
+                                <!-- <p>₹7,000/hour</p> -->
+                                
+                            </div>
+                            <br>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="service-item">
+                            <a  class="services-item-image">
+                                <img src="static/images/im1.jpg" class="img-fluid" alt="BMW 4 Series">
+                            </a>
+                            <div class="down-content">
+                                <h4><a >BMW 4 Series Gran Coupe</a></h4>
+                                <!-- <p>₹2,000/hour</p> -->
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="best-features">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-heading">
+                        <h2>Who We Are:</h2>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="left-content">
+                        <p>More Than a Rental. It's Your Freedom, Delivered.At carCastle.<br/> we believe the right car transforms a trip into a journey. Born from a simple frustration with complex rentals, we've built a service where radical transparency meets curated rides. We offer more than just cars—we offer the freedom of seamless booking, impeccably maintained vehicles for every adventure, and a commitment to clarity that ensures no surprises, just open road. We're your trusted co-pilot, here to elevate your travel into an experience you'll love from the moment you turn the key. Your adventure deserves a great beginning.</p>
+                        <ul class="featured-list">
+                            <li><a href="#">No surprises, just honest prices.</a></li>
+                            <li><a href="#">Curated, pristine rides for every adventure.</a></li>
+                            <li><a href="#">Book and go with seamless simplicity.</a></li>
+                            <li><a href="#">Your trusted partner on every journey.</a></li>
+                        </ul>
+                        <a href="/about" class="filled-button">Know More</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="right-image">
+                        <img src="static/images/p3.png" height="350" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="happy-clients">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-heading">
+                        <h2>Happy Clients</h2>
+                        <a href="#">read more <i class="fa fa-angle-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="owl-clients owl-carousel text-center">
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/smit.jpg"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>ravi rao</h4>
+                                <p class="n-m"><em>"Flawless experience. The car felt brand new, comfortable. Will definitely book again." </em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/priyarao.jpg" height="190" width="30"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>janhavi singh</h4>
+                                <p class="n-m"><em>"Unbeatable value. Paid less than the big guys for a much nicer, newer model. So happy I switched." </em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/janhavisingh.jpg" height="190" width="30"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>vidhi patel</h4>
+                                <p class="n-m"><em>"They just get it. Great car, fair price, no surprises. My rental search is over."</em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/girl3.jpg" height="190" width="30"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>Ravina chauhan</h4>
+                                <p class="n-m"><em>"Flawless experience. The car felt brand new, comfortable. Will definitely book again." </em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/girl2.jpg" height="190" width="30"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>Smriti patel</h4>
+                                <p class="n-m"><em>"They just get it. Great car, fair price, no surprises. My rental search is over."</em></p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="icon">
+                                <img src="static/images/girl.jpg" height="190" width="30"></img>
+                            </div>
+                            <div class="down-content">
+                                <h4>Maya singh</h4>
+                                <p class="n-m"><em>"Unbeatable value. Paid less than the big guys for a much nicer, newer model. So happy I switched."</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="call-to-action">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="inner-content">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4>Get in Touch with Us</h4>
+                                <p>Connect for bookings, support, and recommendations</p>
+                            </div>
+                            <div class="col-lg-4 col-md-6 text-right">
+                                <a href="contact.html" class="filled-button">Contact Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="static/jquery/jquery.min.js"></script>
+    <script src="static/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Additional Scripts -->
+    <script src="static/js/custom.js"></script>
+    <script src="static/js/owl.js"></script>
+
+    <script>
+        // Global function for redirect
+        function redirectToCarDetail(carId) {
+            window.location.href = '/car/' + carId + '/';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const suggestionsBox = document.getElementById('suggestionsBox');
+            
+            // Get all cars for suggestions - from Django context
+            const cars = [
+                {% for car in all_cars %}
+                {
+                    id: {{ car.id }},
+                    name: "{{ car.name|escapejs }}",
+                    type: "{{ car.car_type|escapejs }}",
+                    price: "{{ car.rent_per_hour }}"
+                }{% if not forloop.last %},{% endif %}
+                {% endfor %}
+            ];
+
+            if (searchInput) {
+                // Live search suggestions
+                searchInput.addEventListener('input', function() {
+                    const query = this.value.toLowerCase().trim();
+                    
+                    if (query.length < 1) {
+                        suggestionsBox.classList.remove('active');
+                        return;
+                    }
+
+                    // Filter cars that match the search
+                    const matches = cars.filter(car => 
+                        car.name.toLowerCase().includes(query) || 
+                        car.type.toLowerCase().includes(query)
+                    ).slice(0, 5);  // Show top 5 matches
+
+                    if (matches.length > 0) {
+                        let html = '';
+                        matches.forEach(car => {
+                            html += `
+                                <div class="suggestion-item" onclick="redirectToCarDetail(${car.id})">
+                                    <i class="fas fa-car"></i>
+                                    <div style="flex-grow: 1;">
+                                        <strong>${car.name}</strong>
+                                        <small>${car.type} • ₹${car.price}/hour</small>
+                                    </div>
+                                    <span class="price-tag">View →</span>
+                                </div>
+                            `;
+                        });
+                        suggestionsBox.innerHTML = html;
+                        suggestionsBox.classList.add('active');
+                    } else {
+                        suggestionsBox.innerHTML = `
+                            <div class="suggestion-item" style="cursor: default; justify-content: center;">
+                                <i class="fas fa-search" style="color: #e63946;"></i>
+                                <span style="color: #666;">No matches found for "${query}"</span>
+                            </div>
+                        `;
+                        suggestionsBox.classList.add('active');
+                    }
+                });
+
+                // Close suggestions when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                        suggestionsBox.classList.remove('active');
+                    }
+                });
+
+                // Prevent form submission if empty search
+                document.getElementById('searchForm').addEventListener('submit', function(e) {
+                    if (searchInput.value.trim() === '') {
+                        e.preventDefault();
+                        window.location.href = "{% url 'fleet' %}";
+                    }
+                });
+            }
+
+            // Log cars array to console for debugging
+            console.log('Available cars for search:', cars);
+        });
+    </script>
+  </body>
+</html>

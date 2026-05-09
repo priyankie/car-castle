@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="icon" href="static/images/favicon.ico">
+  <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+
+  <title>Car Castle | About Us</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="{% static 'bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/owl.css' %}">
+</head>
+
+<body>
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="jumper">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  {% include 'header.html' %}
+
+  <!-- Page Content - SIMPLE VERSION WITHOUT CSS ERRORS -->
+  <div class="page-heading about-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="text-content">
+            <h4>ABOUT</h4>
+            <h2>our company</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="best-features about-features">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section-heading">
+            <h2>The Royal Standard for Automotive Care</h2>
+            <p>Welcome to Car Castle, where we believe your vehicle is not merely a mode of transport, but a rolling legacy, a personal sanctuary, and a statement of sovereign taste.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="right-image">
+            <img src="{% static 'images/vac.jpg' %}" alt="">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="left-content">
+            <h4>Our Story</h4>
+            <p>Founded in 2026, Car Castle emerged from a simple belief: that renting a car should be the easiest and most exciting part of any journey.</p>
+            <h4>Our Vision</h4>
+            <p>To redefine automotive stewardship, establishing every vehicle we touch as a legacy of perfection and every client as sovereign.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rest of your content... -->
+
+  {% include 'footer.html' %}
+
+  <!-- JavaScript -->
+  <script src="static/jquery/jquery.min.js"></script>
+  <script src="static/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="static/js/custom.js"></script>
+  <script src="static/js/owl.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple PayPal Test</title>
+</head>
+<body style="font-family: Arial; max-width: 500px; margin: 50px auto; padding: 20px;">
+    <h1 style="color: #e31e24;">Car Castle - Test Payment</h1>
+    
+    <div style="background: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+        <h3>Booking Summary</h3>
+        <p><strong>Car:</strong> Toyota Camry</p>
+        <p><strong>Duration:</strong> 24 hours</p>
+        <p><strong>Total:</strong> ₹5,000</p>
+    </div>
+
+    <!-- IMPORTANT: Replace this with your actual sandbox client ID -->
+    <!-- Get it from: https://developer.paypal.com/dashboard/ -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_SANDBOX_CLIENT_ID_HERE&currency=INR"></script>
+    
+    <div id="paypal-button-container" style="margin-top: 20px;"></div>
+
+    <script>
+    // SIMPLE PayPal button - NO validation, NO complex code
+    paypal.Buttons({
+        style: {
+            color: 'gold',
+            shape: 'rect',
+            height: 45
+        },
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: '5000.00',  // Fixed amount for testing
+                        currency_code: 'INR'
+                    }
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                alert('✅ PAYMENT SUCCESSFUL!\nTransaction ID: ' + details.id);
+                console.log('Success:', details);
+            });
+        },
+        onError: function(err) {
+            alert('❌ ERROR: ' + err.message);
+            console.error(err);
+        }
+    }).render('#paypal-button-container');
+    </script>
+</body>
+</html>

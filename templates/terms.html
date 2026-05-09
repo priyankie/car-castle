@@ -1,0 +1,1618 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <meta
+      name="description"
+      content="Terms and Conditions for Car Castle Car Rental"
+    />
+
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <title>Terms and Conditions | Car Castle Car Rental</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="{% static 'bootstrap/css/bootstrap.min.css' %}"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/owl.css' %}" />
+
+    <style>
+      :root {
+        --primary-color: #f33f3f;
+        --secondary-color: #2a2a2a;
+        --accent-color: #f39c12;
+        --light-bg: #f8f9fa;
+        --border-color: #e9ecef;
+        --text-color: #333;
+        --light-text: #666;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--text-color);
+        background: #f5f7fa;
+        line-height: 1.6;
+        padding-top: 0;
+      }
+
+      /* Fixed Header Banner */
+      .terms-header {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("{% static 'images/banner2.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 120px 0 80px;
+        color: white;
+        text-align: center;
+        min-height: 40vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .terms-header h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .terms-header h4 {
+        font-size: 1.3rem;
+        color: #f33f3f;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      /* Notification Styles */
+      .notification-toast {
+        position: fixed;
+        top: 120px;
+        right: 20px;
+        background: linear-gradient(135deg, var(--primary-color), #d63031);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        z-index: 9999;
+        animation:
+          slideIn 0.3s ease,
+          slideOut 0.3s ease 2.7s;
+        transform: translateX(0);
+        max-width: 400px;
+        border-left: 5px solid white;
+        font-weight: 500;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .notification-toast i {
+        font-size: 1.3em;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+
+      /* Terms Content */
+      .terms-container {
+        padding: 40px 0;
+      }
+
+      .terms-content {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      .terms-section {
+        margin-bottom: 40px;
+      }
+
+      .terms-section h3 {
+        color: var(--secondary-color);
+        margin-top: 40px;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid var(--primary-color);
+        font-weight: 600;
+        font-size: 1.8rem;
+      }
+
+      .terms-section:first-child h3 {
+        margin-top: 0;
+      }
+
+      .terms-section h4 {
+        color: #3a3a3a;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+        font-weight: 500;
+      }
+
+      .terms-section p {
+        color: var(--text-color);
+        line-height: 1.8;
+        font-size: 1.05rem;
+        margin-bottom: 20px;
+        text-align: justify;
+      }
+
+      .terms-section ul,
+      .terms-section ol {
+        padding-left: 30px;
+        margin-bottom: 25px;
+      }
+
+      .terms-section li {
+        margin-bottom: 15px;
+        position: relative;
+        padding-left: 10px;
+        color: var(--text-color);
+        line-height: 1.7;
+      }
+
+      .terms-section li:before {
+        content: "•";
+        color: var(--primary-color);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+        font-size: 1.2em;
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-left: 5px solid var(--primary-color);
+        padding: 25px 30px;
+        margin: 30px 0;
+        border-radius: 0 10px 10px 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+      }
+
+      .highlight-box:hover {
+        transform: translateX(5px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      }
+
+      .highlight-box h5 {
+        color: var(--primary-color);
+        margin-top: 0;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.2rem;
+      }
+
+      .highlight-box h5 i {
+        font-size: 1.3em;
+      }
+
+      .highlight-box p {
+        color: var(--text-color);
+        margin-bottom: 0;
+      }
+
+      /* Table of Contents */
+      .terms-toc {
+        background: linear-gradient(135deg, #f9f9f9 0%, #ffffff 100%);
+        padding: 30px 35px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .terms-toc h4 {
+        margin-top: 0;
+        color: var(--secondary-color);
+        font-weight: 600;
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 12px;
+        margin-bottom: 25px;
+        font-size: 1.4rem;
+      }
+
+      .terms-toc ul {
+        column-count: 2;
+        column-gap: 35px;
+        column-rule: 1px solid var(--border-color);
+      }
+
+      .terms-toc li {
+        margin-bottom: 14px;
+        break-inside: avoid;
+      }
+
+      .terms-toc a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 15px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        display: block;
+        font-size: 1rem;
+        border-left: 3px solid transparent;
+      }
+
+      .terms-toc a:hover,
+      .terms-toc a.active {
+        background-color: rgba(243, 63, 63, 0.1);
+        color: var(--primary-color);
+        text-decoration: none;
+        transform: translateX(5px);
+        border-left: 3px solid var(--primary-color);
+      }
+
+      .terms-important {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        border: 2px solid #f39c12;
+        padding: 30px 35px;
+        margin: 40px 0;
+        border-radius: 12px;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.2);
+        }
+        70% {
+          box-shadow: 0 0 0 15px rgba(243, 156, 18, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(243, 156, 18, 0);
+        }
+      }
+
+      .terms-important h5 {
+        color: #d35400;
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.3rem;
+      }
+
+      .terms-important p {
+        color: #d35400;
+        margin-bottom: 0;
+        font-weight: 500;
+      }
+
+      .rupee-rate {
+        background: linear-gradient(135deg, #e8f4ff 0%, #d1e7ff 100%);
+        border: 2px solid #c2e0ff;
+        border-radius: 10px;
+        padding: 25px 30px;
+        margin: 25px 0;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .rupee-rate i {
+        color: #28a745;
+        font-size: 2em;
+        min-width: 50px;
+      }
+
+      .rupee-rate-content h5 {
+        margin: 0 0 8px 0;
+        color: #155724;
+        font-weight: 600;
+        font-size: 1.3rem;
+      }
+
+      .rupee-rate-content p {
+        margin: 0;
+        color: #155724;
+        font-size: 1.05rem;
+      }
+
+      .accept-section {
+        text-align: center;
+        margin: 60px 0 40px 0;
+        padding: 40px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        border-radius: 15px;
+        border: 2px solid var(--border-color);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .accept-section h4 {
+        color: var(--secondary-color);
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .accept-section p {
+        color: var(--light-text);
+        max-width: 700px;
+        margin: 0 auto 25px auto;
+        font-size: 1.1rem;
+      }
+
+      .accept-btn {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #d63031 100%
+        );
+        color: white;
+        border: none;
+        padding: 20px 60px;
+        font-size: 1.3rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 20px rgba(243, 63, 63, 0.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 10px;
+      }
+
+      .accept-btn:hover:not(:disabled) {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 12px 30px rgba(243, 63, 63, 0.4);
+      }
+
+      .accept-btn:active:not(:disabled) {
+        transform: translateY(-2px);
+      }
+
+      .accept-btn i {
+        font-size: 1.5em;
+      }
+
+      /* Disagree button */
+      .disagree-btn {
+        background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 15px rgba(108, 117, 125, 0.3);
+        display: inline-flex;
+        align-items: center;
+        gap: 15px;
+        margin-top: 20px;
+        margin-left: 15px;
+      }
+
+      .disagree-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(108, 117, 125, 0.4);
+      }
+
+      .disagree-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .terms-footer-note {
+        text-align: center;
+        font-size: 0.95rem;
+        color: var(--light-text);
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 2px solid var(--border-color);
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* Modal Styling */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+      }
+
+      .modal-content {
+        background: white;
+        padding: 50px;
+        border-radius: 20px;
+        max-width: 550px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+        animation: modalSlideIn 0.5s ease;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-50px) scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .modal-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+      }
+
+      .modal-icon {
+        font-size: 5em;
+        color: #28a745;
+        margin-bottom: 25px;
+        animation: bounce 1s ease infinite alternate;
+      }
+
+      @keyframes bounce {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-10px);
+        }
+      }
+
+      .modal-content p {
+        color: var(--text-color);
+        line-height: 1.7;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 35px;
+      }
+
+      .modal-btn {
+        padding: 15px 35px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        min-width: 150px;
+      }
+
+      .modal-btn.confirm {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          #d63031 100%
+        );
+        color: white;
+      }
+
+      .modal-btn.cancel {
+        background: #6c757d;
+        color: white;
+      }
+
+      .modal-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .section-heading {
+        margin-bottom: 40px;
+      }
+
+      .section-heading h2 {
+        color: var(--secondary-color);
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .section-heading p {
+        color: var(--light-text);
+        font-size: 1.1rem;
+      }
+
+      @media (max-width: 992px) {
+        .terms-toc ul {
+          column-count: 1;
+        }
+
+        .terms-content {
+          padding: 30px;
+        }
+
+        .accept-btn {
+          padding: 18px 40px;
+          font-size: 1.2rem;
+        }
+
+        .disagree-btn {
+          padding: 14px 35px;
+          font-size: 1rem;
+          margin-left: 10px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .terms-container {
+          padding: 30px 0;
+        }
+
+        .terms-content {
+          padding: 25px;
+        }
+
+        .terms-section h3 {
+          font-size: 1.6rem;
+          margin-top: 35px;
+        }
+
+        .accept-btn {
+          padding: 16px 35px;
+          font-size: 1.1rem;
+        }
+
+        .disagree-btn {
+          padding: 12px 30px;
+          font-size: 0.95rem;
+          display: block;
+          margin: 15px auto 0 auto;
+        }
+
+        .modal-buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .modal-btn {
+          width: 100%;
+          min-width: auto;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .terms-content {
+          padding: 20px;
+        }
+
+        .highlight-box,
+        .terms-important,
+        .rupee-rate {
+          padding: 20px;
+        }
+
+        .accept-section {
+          padding: 30px 20px;
+        }
+
+        .modal-content {
+          padding: 30px 20px;
+        }
+
+        .terms-toc {
+          padding: 25px;
+        }
+
+        .terms-header h2 {
+          font-size: 2.2rem;
+        }
+
+        .notification-toast {
+          right: 15px;
+          left: 15px;
+          max-width: none;
+          top: 100px;
+          padding: 12px 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="jumper">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+
+    {% include 'header.html' %}
+
+    <!-- Page Heading -->
+    <div class="terms-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="text-content">
+              <h4>Legal Information</h4>
+              <h2>Terms and Conditions</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-members">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="section-heading">
+              <h2>Car Castle Rental Agreement</h2>
+              <p>Last Updated: January 1, 2026</p>
+            </div>
+
+            <div class="terms-important">
+              <h5>
+                <i class="fas fa-exclamation-triangle"></i> Important Notice
+              </h5>
+              <p>
+                By booking a vehicle with Car Castle, you acknowledge and agree
+                to all terms and conditions outlined in this agreement. Please
+                read this document carefully as it contains important
+                information about your responsibilities, payment terms, and our
+                policies.
+              </p>
+            </div>
+
+            <div class="terms-toc">
+              <h4>Table of Contents</h4>
+              <ul>
+                <li><a href="#section1">1. Agreement Overview</a></li>
+                <li><a href="#section2">2. Eligibility Requirements</a></li>
+                <li><a href="#section3">3. Payment Terms</a></li>
+                <li><a href="#section4">4. Rental Period & Extensions</a></li>
+                <li><a href="#section5">5. Vehicle Use & Restrictions</a></li>
+                <li><a href="#section6">6. Driver-Only Service</a></li>
+                <li><a href="#section7">7. Insurance & Protection</a></li>
+                <li><a href="#section8">8. Fuel Policy</a></li>
+                <li><a href="#section9">9. Cancellation & Refunds</a></li>
+                <li><a href="#section10">10. Damage & Accidents</a></li>
+                <li><a href="#section11">11. Prohibited Activities</a></li>
+                <li><a href="#section12">12. Limitation of Liability</a></li>
+                <li><a href="#section13">13. Governing Law</a></li>
+                <li><a href="#section14">14. Contact Information</a></li>
+              </ul>
+            </div>
+
+            <div class="terms-container">
+              <div class="terms-content">
+                <!-- Terms Section 1 -->
+                <div class="terms-section" id="section1">
+                  <h3>1. Agreement Overview</h3>
+                  <p>
+                    This Rental Agreement ("Agreement") is a legally binding
+                    contract between you ("Renter") and Car Castle ("Company",
+                    "we", "us", or "our") governing the rental of the vehicle
+                    described in your reservation. By making a reservation
+                    and/or taking possession of the vehicle, you accept all
+                    terms and conditions in this Agreement.
+                  </p>
+                </div>
+
+                <!-- Terms Section 2 -->
+                <div class="terms-section" id="section2">
+                  <h3>2. Eligibility Requirements</h3>
+                  <p>
+                    To rent a vehicle from Car Castle, you must meet the
+                    following requirements:
+                  </p>
+                  <ul>
+                    <li>Be at least 21 years of age</li>
+                    <li>
+                      Possess a valid driver's license issued by your
+                      country/state of residence
+                    </li>
+                    <li>Have held your license for a minimum of 2 years</li>
+                    <li>
+                      Provide a valid government-issued photo ID (passport for
+                      international renters)
+                    </li>
+                    <li>
+                      Have an acceptable driving record (no major violations in
+                      the past 3 years)
+                    </li>
+                  </ul>
+
+                  <div class="highlight-box">
+                    <h5><i class="fas fa-globe"></i> International Renters</h5>
+                    <p>
+                      International visitors must present a valid passport and
+                      an International Driving Permit (IDP) along with their
+                      national driver's license. The IDP must be in English or
+                      accompanied by an official English translation.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Terms Section 3 -->
+                <div class="terms-section" id="section3">
+                  <h3>3. Payment Terms</h3>
+                  <p>
+                    Car Castle requires full payment in advance for all
+                    reservations. We do not offer installment plans or payment
+                    upon vehicle return.
+                  </p>
+
+                  <h4>3.1 Payment Methods</h4>
+                  <p>We accept the following payment methods:</p>
+                  <ul>
+                    <li>
+                      Visa, MasterCard, American Express credit/debit cards
+                    </li>
+                    <li>
+                      Bank transfers (must be completed 5 business days before
+                      rental)
+                    </li>
+                    <li>Online payment via our secure portal</li>
+                    <li>UPI payments (for Indian customers)</li>
+                  </ul>
+
+                  <div class="rupee-rate">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div class="rupee-rate-content">
+                      <h5>
+                        Charges are Calculated Per Hour in Indian Rupees (₹)
+                      </h5>
+                      <p>
+                        All rental charges are calculated on an hourly basis and
+                        displayed in Indian Rupees. Rates include basic
+                        insurance and 24/7 roadside assistance.
+                      </p>
+                    </div>
+                  </div>
+
+                  <h4>3.2 Taxes and Fees</h4>
+                  <p>
+                    All rental rates are subject to applicable taxes,
+                    surcharges, and fees including but not limited to:
+                  </p>
+                  <ul>
+                    <li>Goods and Services Tax (GST) - 18%</li>
+                    <li>State and local taxes (varies by location)</li>
+                    <li>Vehicle licensing fee - ₹50 per day</li>
+                    <li>Concession recovery fee - ₹100 per rental</li>
+                    <li>Airport access fee (if applicable) - ₹200</li>
+                    <li>Young renter fee (under 25 years) - ₹500 per day</li>
+                  </ul>
+                </div>
+
+                <!-- Terms Section 4 -->
+                <div class="terms-section" id="section4">
+                  <h3>4. Rental Period & Extensions</h3>
+                  <p>
+                    The rental period begins and ends at the times specified in
+                    your reservation. A grace period of 29 minutes is provided
+                    for returns. Returns beyond the grace period will incur
+                    additional charges.
+                  </p>
+
+                  <h4>4.1 Late Returns</h4>
+                  <ul>
+                    <li>30 minutes to 2 hours late: 50% of daily rate</li>
+                    <li>2 to 6 hours late: 75% of daily rate</li>
+                    <li>6 to 24 hours late: Full daily rate</li>
+                    <li>
+                      Over 24 hours late: Vehicle reported as stolen to
+                      authorities
+                    </li>
+                  </ul>
+
+                  <h4>4.2 Extensions</h4>
+                  <p>
+                    Extension requests must be made at least 24 hours before the
+                    scheduled return time. Extensions are subject to vehicle
+                    availability and approval. A fee of ₹500 applies for all
+                    extension requests.
+                  </p>
+
+                  <div class="highlight-box">
+                    <h5><i class="fas fa-clock"></i> Important Timing Note</h5>
+                    <p>
+                      Rental charges accrue on an hourly basis. For example, a
+                      3-day rental (72 hours) booked at 10:00 AM must be
+                      returned by 10:00 AM on the return date. Returns after
+                      10:29 AM will be charged for an additional hour.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Terms Section 5 -->
+                <div class="terms-section" id="section5">
+                  <h3>5. Vehicle Use & Restrictions</h3>
+                  <p>
+                    The rental vehicle must be operated in compliance with all
+                    applicable laws and regulations. The following restrictions
+                    apply:
+                  </p>
+
+                  <h4>5.1 Geographic Restrictions</h4>
+                  <ul>
+                    <li>
+                      Vehicles may not be taken outside India without prior
+                      written authorization
+                    </li>
+                    <li>
+                      Travel to certain restricted areas (Jammu & Kashmir,
+                      Northeast states) requires special permits
+                    </li>
+                    <li>
+                      Off-road driving is strictly prohibited unless renting a
+                      specifically designated 4x4 vehicle
+                    </li>
+                    <li>
+                      Daily mileage limit of 300 kilometers applies to all
+                      rentals (excess charged at ₹15/km)
+                    </li>
+                  </ul>
+
+                  <h4>5.2 Vehicle Capacity</h4>
+                  <p>
+                    The number of passengers must not exceed the manufacturer's
+                    recommended seating capacity. Overloading the vehicle is
+                    strictly prohibited and will result in immediate termination
+                    of the rental agreement without refund.
+                  </p>
+                </div>
+
+                <!-- Terms Section 6 -->
+                <div class="terms-section" id="section6">
+                  <h3>6. Driver-Only Service</h3>
+                  <p>
+                    Car Castle operates as a self-drive rental service. We do
+                    not provide drivers with our vehicles. The registered renter
+                    must be the primary driver of the vehicle.
+                  </p>
+
+                  <h4>6.1 Additional Drivers</h4>
+                  <p>
+                    Additional drivers may be added to the rental agreement for
+                    a fee of ₹300 per day per additional driver. All additional
+                    drivers must:
+                  </p>
+                  <ul>
+                    <li>Be present at the time of rental pickup</li>
+                    <li>Meet all eligibility requirements</li>
+                    <li>Provide valid driver's license and ID</li>
+                    <li>Sign the rental agreement</li>
+                  </ul>
+
+                  <div class="highlight-box">
+                    <h5>
+                      <i class="fas fa-exclamation-circle"></i> Unauthorized
+                      Drivers
+                    </h5>
+                    <p>
+                      If an unauthorized person is found driving the rental
+                      vehicle, the rental agreement will be immediately
+                      terminated, all insurance coverage becomes void, and the
+                      renter assumes full liability for any damages or
+                      incidents.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Terms Section 7 -->
+                <div class="terms-section" id="section7">
+                  <h3>7. Insurance & Protection</h3>
+                  <p>
+                    All rentals include basic third-party liability insurance as
+                    required by Indian law. Additional coverage options are
+                    available for purchase.
+                  </p>
+
+                  <h4>7.1 Included Coverage</h4>
+                  <ul>
+                    <li>Third-party liability: Up to ₹5,00,000</li>
+                    <li>Personal accident cover: ₹2,00,000 for driver</li>
+                    <li>
+                      Basic collision damage waiver (CDW) with deductible of
+                      ₹10,000
+                    </li>
+                  </ul>
+
+                  <h4>7.2 Optional Coverage</h4>
+                  <ul>
+                    <li>
+                      Zero Deductible Package: ₹500/day - Reduces CDW deductible
+                      to ₹0
+                    </li>
+                    <li>
+                      Premium Protection: ₹800/day - Includes zero deductible +
+                      tire and windshield coverage
+                    </li>
+                    <li>
+                      Personal Accident Cover for Passengers: ₹200/day - Covers
+                      up to 4 passengers
+                    </li>
+                    <li>
+                      Theft Protection Plus: ₹300/day - Reduces theft liability
+                      to ₹0
+                    </li>
+                  </ul>
+
+                  <h4>7.3 Exclusions</h4>
+                  <p>
+                    Insurance coverage is void in the following circumstances:
+                  </p>
+                  <ul>
+                    <li>Driving under influence of alcohol or drugs</li>
+                    <li>Unauthorized drivers operating the vehicle</li>
+                    <li>Use of vehicle for illegal activities</li>
+                    <li>Off-road driving (unless specifically permitted)</li>
+                    <li>Participating in races or speed tests</li>
+                    <li>
+                      Damage caused by negligence (leaving keys in car, leaving
+                      car unlocked)
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Terms Section 8 -->
+                <div class="terms-section" id="section8">
+                  <h3>8. Fuel Policy</h3>
+                  <p>
+                    Car Castle operates on a "Full-to-Full" fuel policy unless
+                    otherwise specified in your rental agreement.
+                  </p>
+
+                  <h4>8.1 Full-to-Full Policy</h4>
+                  <p>
+                    The vehicle will be provided with a full tank of fuel. You
+                    must return the vehicle with a full tank. If returned with
+                    less than full tank, we will refuel the vehicle and charge
+                    you:
+                  </p>
+                  <ul>
+                    <li>
+                      Fuel cost at ₹120 per liter (market rate + service fee)
+                    </li>
+                    <li>Refueling service fee of ₹500</li>
+                  </ul>
+
+                  <h4>8.2 Pre-Purchase Option</h4>
+                  <p>
+                    You may pre-purchase a full tank of fuel at the time of
+                    rental for ₹4,500 (standard car) or ₹6,500 (SUV). No refunds
+                    will be given for unused fuel under this option.
+                  </p>
+
+                  <div class="rupee-rate">
+                    <i class="fas fa-gas-pump"></i>
+                    <div class="rupee-rate-content">
+                      <h5>Fuel Surcharge Warning</h5>
+                      <p>
+                        The refueling service fee of ₹500 applies in addition to
+                        fuel costs. It is always more economical to refuel the
+                        vehicle yourself before return.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Terms Section 9 -->
+                <div class="terms-section" id="section9">
+                  <h3>9. Cancellation & Refunds</h3>
+                  <p>
+                    Cancellation policies vary based on when the cancellation is
+                    made relative to the rental start time.
+                  </p>
+
+                  <h4>9.1 Cancellation Timeline</h4>
+                  <ul>
+                    <li>
+                      <strong>More than 7 days before rental:</strong> 100%
+                      refund minus ₹500 processing fee
+                    </li>
+                    <li><strong>3-7 days before rental:</strong> 75% refund</li>
+                    <li>
+                      <strong>24-72 hours before rental:</strong> 50% refund
+                    </li>
+                    <li>
+                      <strong>Less than 24 hours before rental:</strong> No
+                      refund
+                    </li>
+                    <li>
+                      <strong
+                        >No-show (no pickup within 2 hours of start
+                        time):</strong
+                      >
+                      No refund, rental cancelled
+                    </li>
+                  </ul>
+
+                  <h4>9.2 Early Returns</h4>
+                  <p>
+                    No refunds are provided for early returns. You are welcome
+                    to return the vehicle before the scheduled end time, but no
+                    portion of the rental fee will be refunded.
+                  </p>
+
+                  <h4>9.3 Car Castle Cancellations</h4>
+                  <p>
+                    In the rare event that Car Castle must cancel your
+                    reservation due to vehicle unavailability or mechanical
+                    issues, we will:
+                  </p>
+                  <ul>
+                    <li>Provide a full refund of all amounts paid</li>
+                    <li>Offer a 20% discount on your next rental</li>
+                    <li>
+                      Assist in finding alternative transportation if available
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Terms Section 10 -->
+                <div class="terms-section" id="section10">
+                  <h3>10. Damage & Accidents</h3>
+                  <p>
+                    In case of an accident or damage to the vehicle, you must
+                    follow these procedures:
+                  </p>
+
+                  <h4>10.1 Accident Procedure</h4>
+                  <ol>
+                    <li>
+                      Ensure everyone's safety and call emergency services if
+                      needed (Police: 100, Ambulance: 102)
+                    </li>
+                    <li>
+                      Do not move the vehicle unless it creates a safety hazard
+                    </li>
+                    <li>
+                      Take photos and videos of the scene, damage, and
+                      surrounding area
+                    </li>
+                    <li>
+                      Exchange information with other involved parties (name,
+                      contact, license plate, insurance)
+                    </li>
+                    <li>
+                      Contact Car Castle emergency line immediately:
+                      +91-9876543210 (24/7)
+                    </li>
+                    <li>
+                      File a First Information Report (FIR) at the nearest
+                      police station
+                    </li>
+                    <li>
+                      Do not admit fault or agree to settle without Car Castle
+                      authorization
+                    </li>
+                  </ol>
+
+                  <h4>10.2 Damage Assessment</h4>
+                  <p>
+                    Upon return, all vehicles are inspected for damage. You will
+                    be present during this inspection and asked to sign the
+                    damage report. Disputes must be raised at this time.
+                  </p>
+
+                  <h4>10.3 Damage Charges</h4>
+                  <p>Damage charges are calculated as follows:</p>
+                  <ul>
+                    <li>Minor scratches/dents: ₹2,000 - ₹5,000</li>
+                    <li>
+                      Major body damage: Actual repair cost + 20% administrative
+                      fee
+                    </li>
+                    <li>
+                      Total loss: Market value of vehicle minus salvage value
+                    </li>
+                    <li>
+                      Tire damage: ₹5,000 - ₹15,000 depending on tire type
+                    </li>
+                    <li>Windshield damage: ₹8,000 - ₹25,000</li>
+                  </ul>
+
+                  <div class="highlight-box">
+                    <h5><i class="fas fa-shield-alt"></i> Damage Waiver</h5>
+                    <p>
+                      If you purchased the Zero Deductible Package or Premium
+                      Protection, your financial responsibility for damage may
+                      be reduced or eliminated, subject to the terms of the
+                      coverage.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Terms Section 11 -->
+                <div class="terms-section" id="section11">
+                  <h3>11. Prohibited Activities</h3>
+                  <p>
+                    The following activities are strictly prohibited while using
+                    a Car Castle vehicle:
+                  </p>
+                  <ul>
+                    <li>
+                      Smoking inside the vehicle (fine: ₹5,000 + deep cleaning
+                      fee)
+                    </li>
+                    <li>
+                      Transporting pets without prior authorization (fine:
+                      ₹3,000 + detailing fee)
+                    </li>
+                    <li>Towing any trailer or vehicle</li>
+                    <li>
+                      Using the vehicle for commercial transportation (taxi,
+                      delivery services)
+                    </li>
+                    <li>Participating in any racing, rally, or speed test</li>
+                    <li>Using the vehicle to push or pull another vehicle</li>
+                    <li>Carrying hazardous or illegal materials</li>
+                    <li>
+                      Subleasing or re-renting the vehicle to another person
+                    </li>
+                    <li>
+                      Driving on unpaved roads (unless specifically permitted)
+                    </li>
+                    <li>
+                      Altering the vehicle in any way (painting, stickers,
+                      modifications)
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Terms Section 12 -->
+                <div class="terms-section" id="section12">
+                  <h3>12. Limitation of Liability</h3>
+                  <p>
+                    To the maximum extent permitted by law, Car Castle's
+                    liability shall be limited to the amount paid for the
+                    rental. Car Castle shall not be liable for:
+                  </p>
+                  <ul>
+                    <li>Any indirect, incidental, or consequential damages</li>
+                    <li>Loss of use of the vehicle</li>
+                    <li>Loss of time or inconvenience</li>
+                    <li>
+                      Personal property left in or stolen from the vehicle
+                    </li>
+                    <li>
+                      Damages arising from force majeure events (natural
+                      disasters, strikes, riots, pandemics)
+                    </li>
+                  </ul>
+
+                  <h4>12.1 Personal Belongings</h4>
+                  <p>
+                    Car Castle is not responsible for any personal belongings
+                    left in the vehicle. Vehicles are thoroughly cleaned after
+                    each rental, and found items are kept for 30 days. Shipping
+                    of found items is at the renter's expense.
+                  </p>
+                </div>
+
+                <!-- Terms Section 13 -->
+                <div class="terms-section" id="section13">
+                  <h3>13. Governing Law</h3>
+                  <p>
+                    This Agreement shall be governed by and construed in
+                    accordance with the laws of India. Any disputes arising out
+                    of or in connection with this Agreement shall be subject to
+                    the exclusive jurisdiction of the courts in New Delhi,
+                    India.
+                  </p>
+
+                  <h4>13.1 Dispute Resolution</h4>
+                  <p>
+                    Before initiating legal proceedings, both parties agree to
+                    attempt to resolve the dispute through good faith
+                    negotiations. If negotiations fail, the dispute shall be
+                    referred to arbitration in accordance with the Arbitration
+                    and Conciliation Act, 1996. The arbitration shall be
+                    conducted in New Delhi, and the decision of the arbitrator
+                    shall be final and binding.
+                  </p>
+                </div>
+
+                <!-- Terms Section 14 -->
+                <div class="terms-section" id="section14">
+                  <h3>14. Contact Information</h3>
+                  <p>
+                    For questions about these Terms and Conditions, please
+                    contact us:
+                  </p>
+                  <p>
+                    <strong>Car Castle Customer Service</strong><br />
+                    Email: legal@carcastle.com<br />
+                    Phone: 1-800-CAR-CASTLE (1-800-227-2278)<br />
+                    WhatsApp: +91-9876543210<br />
+                    Address: 1234 Auto Plaza, Suite 100, New Delhi, India
+                    110001<br />
+                    Hours: Monday-Sunday, 8:00 AM - 10:00 PM IST
+                  </p>
+                </div>
+
+                <!-- Accept Section -->
+                <div class="accept-section">
+                  <h4>Accept the Agreement</h4>
+                  <p>
+                    By clicking the button below, you acknowledge that you have
+                    read, understood, and agree to be bound by all terms and
+                    conditions outlined in this Agreement.
+                  </p>
+                  <div>
+                    <button class="accept-btn" id="acceptAgreement">
+                      <i class="fas fa-check-circle"></i> I Accept the Agreement
+                    </button>
+                    <button class="disagree-btn" id="disagreeBtn">
+                      <i class="fas fa-times-circle"></i> I Disagree
+                    </button>
+                  </div>
+                  <p class="terms-footer-note">
+                    Note: This acceptance will be recorded. Please accept the
+                    terms to proceed with booking.
+                  </p>
+                </div>
+
+                <div class="highlight-box">
+                  <h5>
+                    <i class="fas fa-file-contract"></i> Acceptance of Terms
+                  </h5>
+                  <p>
+                    By proceeding with your reservation, you acknowledge that
+                    you have read, understood, and agree to be bound by all
+                    terms and conditions outlined in this Agreement. If you do
+                    not agree to these terms, you should not rent a vehicle from
+                    Car Castle.
+                  </p>
+                </div>
+
+                <p class="terms-footer-note">
+                  <em
+                    >These Terms and Conditions are subject to change without
+                    notice. The version in effect at the time of rental will
+                    govern your agreement with Car Castle. For the latest
+                    version, please visit our website or contact customer
+                    service.</em
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal-content">
+        <div class="modal-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Agreement Accepted!</h3>
+        <p>You have successfully accepted our Terms and Conditions.</p>
+        <p>This acceptance has been recorded in our system.</p>
+        <p>You can now proceed to make a booking.</p>
+        <div class="modal-buttons">
+          <!-- Fixed: Removed the problematic URL tag and used a button with JavaScript -->
+          <button class="modal-btn confirm" id="proceedToBooking">
+            <i class="fas fa-calendar-check"></i> Proceed to Booking
+          </button>
+          <button class="modal-btn cancel" id="cancelBtn">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/custom.js' %}"></script>
+    <script src="{% static 'js/owl.js' %}"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Preloader removal
+        setTimeout(function () {
+          const preloader = document.getElementById("preloader");
+          if (preloader) preloader.style.display = "none";
+        }, 1000);
+
+        // Get all required elements
+        const acceptBtn = document.getElementById("acceptAgreement");
+        const disagreeBtn = document.getElementById("disagreeBtn");
+        const modalOverlay = document.getElementById("modalOverlay");
+        const proceedBtn = document.getElementById("proceedToBooking");
+        const cancelBtn = document.getElementById("cancelBtn");
+
+        // Show notification function
+        function showNotification(message, type = "info") {
+          // Remove existing notification
+          const existingNotification = document.querySelector(
+            ".notification-toast",
+          );
+          if (existingNotification) {
+            existingNotification.remove();
+          }
+
+          // Create notification
+          const notification = document.createElement("div");
+          notification.className = "notification-toast";
+
+          // Set icon based on type
+          let icon = "fa-info-circle";
+          if (type === "success") icon = "fa-check-circle";
+          if (type === "error") icon = "fa-exclamation-circle";
+
+          notification.innerHTML = `
+          <i class="fas ${icon}"></i>
+          <span>${message}</span>
+        `;
+
+          // Style based on type
+          if (type === "success") {
+            notification.style.background =
+              "linear-gradient(135deg, #28a745, #20c997)";
+          } else if (type === "error") {
+            notification.style.background =
+              "linear-gradient(135deg, #dc3545, #c82333)";
+          }
+
+          document.body.appendChild(notification);
+
+          // Remove after animation completes
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.remove();
+            }
+          }, 3000);
+        }
+
+        // Accept button click
+        if (acceptBtn) {
+          acceptBtn.addEventListener("click", function () {
+            // Store acceptance
+            localStorage.setItem("carCastleTermsAccepted", "true");
+            sessionStorage.setItem("termsAccepted", "true");
+
+            // Show modal
+            if (modalOverlay) {
+              modalOverlay.style.display = "flex";
+              document.body.style.overflow = "hidden";
+            }
+
+            // Update button state
+            this.innerHTML = '<i class="fas fa-check"></i> Agreement Accepted';
+            this.style.background = "linear-gradient(135deg, #28a745, #20c997)";
+            this.disabled = true;
+            this.style.cursor = "not-allowed";
+            this.style.opacity = "0.8";
+
+            showNotification("Agreement accepted successfully!", "success");
+          });
+        }
+
+        // Disagree button click
+        if (disagreeBtn) {
+          disagreeBtn.addEventListener("click", function () {
+            // Remove acceptance
+            localStorage.removeItem("carCastleTermsAccepted");
+            sessionStorage.removeItem("termsAccepted");
+
+            // Reset accept button if exists
+            if (acceptBtn) {
+              acceptBtn.innerHTML =
+                '<i class="fas fa-check-circle"></i> I Accept the Agreement';
+              acceptBtn.style.background =
+                "linear-gradient(135deg, var(--primary-color) 0%, #d63031 100%)";
+              acceptBtn.disabled = false;
+              acceptBtn.style.cursor = "pointer";
+              acceptBtn.style.opacity = "1";
+            }
+
+            showNotification(
+              "You have disagreed with the terms. You must accept the terms to proceed with booking.",
+              "error",
+            );
+          });
+        }
+
+        // Proceed to booking button - Fixed: Now using a safe redirect
+        if (proceedBtn) {
+          proceedBtn.addEventListener("click", function () {
+            // Close modal
+            if (modalOverlay) {
+              modalOverlay.style.display = "none";
+              document.body.style.overflow = "auto";
+            }
+
+            // Show message (since booking page might not exist yet)
+            showNotification(
+              "Booking page will be available soon! You can now browse our cars.",
+              "success",
+            );
+
+            // Option 1: Redirect to home page (safe fallback)
+            // window.location.href = '/';
+
+            // Option 2: Redirect to cars page if it exists
+            // window.location.href = '/cars/';
+
+            // Option 3: Stay on current page with notification (current behavior)
+          });
+        }
+
+        // Modal cancel button
+        if (cancelBtn) {
+          cancelBtn.addEventListener("click", function () {
+            if (modalOverlay) {
+              modalOverlay.style.display = "none";
+              document.body.style.overflow = "auto";
+            }
+            showNotification("You can continue reading the terms");
+          });
+        }
+
+        // Close modal when clicking outside
+        if (modalOverlay) {
+          modalOverlay.addEventListener("click", function (e) {
+            if (e.target === modalOverlay) {
+              modalOverlay.style.display = "none";
+              document.body.style.overflow = "auto";
+              showNotification("Modal closed");
+            }
+          });
+        }
+
+        // Escape key to close modal
+        document.addEventListener("keydown", function (e) {
+          if (
+            e.key === "Escape" &&
+            modalOverlay &&
+            modalOverlay.style.display === "flex"
+          ) {
+            modalOverlay.style.display = "none";
+            document.body.style.overflow = "auto";
+            showNotification("Modal closed");
+          }
+        });
+
+        // Check if user has already accepted on page load
+        window.addEventListener("load", function () {
+          const hasAccepted = localStorage.getItem("carCastleTermsAccepted");
+
+          if (hasAccepted === "true" && acceptBtn) {
+            acceptBtn.innerHTML =
+              '<i class="fas fa-check"></i> Agreement Accepted';
+            acceptBtn.style.background =
+              "linear-gradient(135deg, #28a745, #20c997)";
+            acceptBtn.disabled = true;
+            acceptBtn.style.cursor = "not-allowed";
+            acceptBtn.style.opacity = "0.8";
+
+            setTimeout(() => {
+              showNotification(
+                "You have previously accepted these terms.",
+                "success",
+              );
+            }, 1000);
+          }
+        });
+
+        // Smooth scrolling for table of contents
+        document.querySelectorAll(".terms-toc a").forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+            const targetElement = document.querySelector(targetId);
+
+            if (targetElement) {
+              // Remove active class from all TOC links
+              document.querySelectorAll(".terms-toc a").forEach((link) => {
+                link.classList.remove("active");
+              });
+
+              // Add active class to clicked link
+              this.classList.add("active");
+
+              // Smooth scroll to target
+              const headerHeight = 100;
+              const elementPosition = targetElement.getBoundingClientRect().top;
+              const offsetPosition =
+                elementPosition + window.pageYOffset - headerHeight;
+
+              window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // Highlight TOC item based on scroll position
+        window.addEventListener("scroll", function () {
+          const sections = document.querySelectorAll(".terms-section");
+          const tocLinks = document.querySelectorAll(".terms-toc a");
+
+          let currentSection = "";
+          const scrollPosition = window.scrollY + 150;
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop;
+            const sectionBottom = sectionTop + section.offsetHeight;
+
+            if (
+              scrollPosition >= sectionTop &&
+              scrollPosition < sectionBottom
+            ) {
+              currentSection = "#" + section.getAttribute("id");
+            }
+          });
+
+          tocLinks.forEach((link) => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === currentSection) {
+              link.classList.add("active");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

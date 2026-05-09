@@ -1,0 +1,903 @@
+<!-- car_detail.html - UPDATED WITH BETTER BOOKING FORM LAYOUT -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ car.name }} | Car Castle</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI", system-ui, sans-serif;
+}
+
+:root{
+    --red:#e63946;
+    --red-dark:#c81e2b;
+    --dark:#222;
+    --gray:#6b7280;
+    --border:#e5e7eb;
+    --light:#fafafa;
+}
+
+body{
+    background:#fff;
+    color:var(--dark);
+}
+
+/* IMAGE */
+.car-image-wrapper{
+    max-width:1200px;
+    margin:30px auto 20px;
+    padding:0 20px;
+}
+
+.car-image-wrapper img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    border-radius:16px;
+}
+
+/* MAIN */
+.main{
+    max-width:1200px;
+    margin:20px auto 80px;
+    padding:0 20px;
+}
+
+/* HEADER */
+.title-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.title-row h1{
+    font-size:38px;
+    font-weight:700;
+}
+
+.price{
+    font-size:30px;
+    font-weight:700;
+    color:var(--red);
+}
+
+.price span{
+    font-size:14px;
+    color:var(--gray);
+}
+
+/* DESCRIPTION */
+.description{
+    max-width:900px;
+    font-size:16px;
+    line-height:1.7;
+    color:#444;
+    margin-bottom:35px;
+}
+
+/* DETAILS */
+.details-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom: 40px;
+}
+
+@media(max-width:992px){
+    .details-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:576px){
+    .details-grid{grid-template-columns:1fr;}
+}
+
+.detail-card{
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:#fff;
+}
+
+.detail-card i{
+    font-size:22px;
+    color:var(--red);
+    min-width:26px;
+}
+
+.detail-text span{
+    font-size:13px;
+    color:var(--gray);
+    display:block;
+}
+
+.detail-text strong{
+    font-size:15px;
+    font-weight:600;
+}
+
+/* BOOKING SECTION */
+.booking-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+@media(max-width: 992px) {
+    .booking-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* BOOKING FORM - UPDATED WITH LABELS */
+.booking-box{
+    padding:30px;
+    border-radius:18px;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg,#ffffff,#fafafa);
+    height: fit-content;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.booking-box h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: var(--dark);
+    border-bottom: 2px solid var(--red);
+    padding-bottom: 10px;
+}
+
+.booking-box h3 i {
+    color: var(--red);
+    margin-right: 10px;
+}
+
+.status{
+    font-weight:600;
+    margin-bottom:20px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f0f0f0;
+    text-align: center;
+}
+
+.status.available{
+    color:#16a34a;
+    background: #e8f5e9;
+}
+.status.unavailable{
+    color:#dc2626;
+    background: #fee2e2;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.form-group label i {
+    color: var(--red);
+    margin-right: 8px;
+    width: 18px;
+}
+
+.booking-box input,
+.booking-box select {
+    width:100%;
+    padding:14px 15px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    font-size:15px;
+    transition: all 0.3s;
+    background: white;
+}
+
+.booking-box input:focus,
+.booking-box select:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.booking-box input:hover,
+.booking-box select:hover {
+    border-color: var(--red);
+}
+
+.datetime-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* BOOK BUTTON */
+.booking-box button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:999px;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg,var(--red),var(--red-dark));
+    cursor:pointer;
+    transition:all .25s ease;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.booking-box button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(230,57,70,.35);
+}
+
+.booking-box button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.price-calculation {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.price-row.total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid var(--red);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--red);
+}
+
+.login-prompt {
+    text-align: center;
+    padding: 30px 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeeba;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.login-prompt i {
+    font-size: 40px;
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+.login-prompt h4 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.login-prompt p {
+    margin-bottom: 20px;
+    color: #856404;
+}
+
+.login-prompt a {
+    color: #e31e24;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 25px;
+    background: white;
+    border-radius: 30px;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.login-prompt a:hover {
+    background: #e31e24;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* FEEDBACK SECTION */
+.feedback-section {
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, #ffffff, #fafafa);
+}
+
+.feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--border);
+}
+
+.feedback-header h2 {
+    font-size: 24px;
+    color: var(--dark);
+}
+
+.feedback-header h2 i {
+    color: var(--red);
+    margin-right: 10px;
+}
+
+.average-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stars {
+    color: gold;
+    font-size: 20px;
+}
+
+.rating-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.rating-count {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+/* FEEDBACK FORM */
+.feedback-form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.feedback-form h3 {
+    margin-bottom: 15px;
+    color: var(--dark);
+}
+
+.feedback-form h3 i {
+    color: var(--red);
+    margin-right: 10px;
+}
+
+.rating-input {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.rating-input i {
+    font-size: 24px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating-input i:hover,
+.rating-input i.active {
+    color: gold;
+}
+
+.feedback-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 15px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.submit-feedback {
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.submit-feedback:hover {
+    background: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+/* FEEDBACK LIST */
+.feedback-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.feedback-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.feedback-header-small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.customer-name {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.feedback-date {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.feedback-rating {
+    color: gold;
+    margin-bottom: 10px;
+}
+
+.feedback-message {
+    color: #555;
+    line-height: 1.5;
+}
+
+.no-feedback {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+}
+
+.no-feedback i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #ddd;
+}
+
+/* BACK */
+.back{
+    margin:15px 0 30px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition: color 0.3s;
+}
+
+.back a:hover {
+    color: var(--red);
+}
+
+/* MESSAGES */
+.messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert i {
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+<br><br><br><br><br>
+
+<div class="car-image-wrapper">
+    <img src="{{ car.photo.url }}" alt="{{ car.name }}">
+</div>
+
+<div class="main">
+
+    <div class="back">
+        <a href="{% url 'fleet' %}">
+            <i class="fas fa-arrow-left"></i> Back to cars
+        </a>
+    </div>
+
+    <div class="title-row">
+        <h1>{{ car.name }}</h1>
+        <div class="price">₹{{ car.rent_per_hour }} <span>/ hour</span></div>
+    </div>
+
+    <p class="description">{{ car.description }}</p>
+
+    <!-- DETAILS WITH ICONS -->
+    <div class="details-grid">
+        <div class="detail-card"><i class="fas fa-car"></i><div class="detail-text"><span>Car Type</span><strong>{{ car.car_type }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-gas-pump"></i><div class="detail-text"><span>Fuel</span><strong>{{ car.Fuel }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-cogs"></i><div class="detail-text"><span>Transmission</span><strong>{{ car.Transmission }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-users"></i><div class="detail-text"><span>Seats</span><strong>{{ car.seats }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-tachometer-alt"></i><div class="detail-text"><span>Mileage</span><strong>{{ car.Mileage }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-palette"></i><div class="detail-text"><span>Color</span><strong>{{ car.Exterior_Color }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-bolt"></i><div class="detail-text"><span>Engine Power</span><strong>{{ car.Engine_Power }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-calendar"></i><div class="detail-text"><span>Model Year</span><strong>{{ car.Model_Year }}</strong></div></div>
+        <div class="detail-card"><i class="fas fa-id-card"></i><div class="detail-text"><span>Car Number</span><strong>{{ car.car_number }}</strong></div></div>
+    </div> 
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+            <i class="fas {% if message.tags == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="booking-section">
+        <!-- BOOKING FORM - UPDATED WITH LABELS -->
+        <div class="booking-box">
+            <h3><i class="fas fa-calendar-check"></i> Book This Car</h3>
+            
+            <div class="status {% if car.available %}available{% else %}unavailable{% endif %}">
+                {% if car.available %}
+                    <i class="fas fa-check-circle"></i> Available for booking
+                {% else %}
+                    <i class="fas fa-times-circle"></i> Currently unavailable
+                {% endif %}
+            </div>
+
+            {% if car.available %}
+                {% if not user.is_authenticated %}
+                <div class="login-prompt">
+                    <i class="fas fa-lock"></i>
+                    <h4>Login Required</h4>
+                    <p>Please sign in to book this car</p>
+                    <a href="{% url 'signin' %}?next={{ request.path }}">
+                        <i class="fas fa-sign-in-alt"></i> Sign In Now
+                    </a>
+                </div>
+                {% else %}
+                <form method="POST" action="{% url 'calculate_booking' car.id %}" id="bookingForm">
+                    {% csrf_token %}
+                    
+                    <!-- Pickup Date & Time -->
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Pickup Date & Time</label>
+                        <input type="datetime-local" name="pickup_date" id="pickup_date" required
+                               min="{{ now|date:'Y-m-d' }}T{{ now|time:'H:i' }}">
+                    </div>
+                    
+                    <!-- Return Date & Time -->
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-check"></i> Return Date & Time</label>
+                        <input type="datetime-local" name="return_date" id="return_date" required
+                               min="{{ now|date:'Y-m-d' }}T{{ now|time:'H:i' }}">
+                    </div>
+                    
+                    <!-- Pickup Location -->
+                    <div class="form-group">
+                        <label><i class="fas fa-map-marker-alt"></i> Pickup Location</label>
+                        <select name="pickup_location" required>
+                            <option value="">Select Pickup Location</option>
+                            <option value="Car Castle Main Branch" selected>🏢 Car Castle Main Branch</option>
+                            
+                        </select>
+                    </div>
+                    
+                    <!-- Dropoff Location -->
+                    <div class="form-group">
+                        <label><i class="fas fa-flag-checkered"></i> Dropoff Location</label>
+                        <select name="dropoff_location" required>
+                            <option value="">Select Dropoff Location</option>
+                            <option value="Car Castle Main Branch" selected>🏢 Car Castle Main Branch</option>
+                            
+                        </select>
+                        <small style="color: #666; display: block; margin-top: 5px;">
+                            <i class="fas fa-info-circle"></i> Same as pickup if not specified
+                        </small>
+                    </div>
+                    
+                    <button type="submit" id="calculateButton">
+                        <i class="fas fa-calculator"></i> Calculate Price & Book
+                    </button>
+                    
+                    <!-- Price Calculation Preview -->
+                    <div class="price-calculation" id="priceCalculation">
+                        <h4 style="margin-bottom: 15px; color: var(--dark);">
+                            <i class="fas fa-receipt"></i> Price Breakdown
+                        </h4>
+                        <div class="price-row">
+                            <span>Base Rate (₹{{ car.rent_per_hour }}/hour):</span>
+                            <span id="basePrice">₹0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Insurance (5%):</span>
+                            <span id="insurancePrice">₹0</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Service Tax (18%):</span>
+                            <span id="taxPrice">₹0</span>
+                        </div>
+                        <div class="price-row total">
+                            <span>Total Amount:</span>
+                            <span id="totalPrice">₹0</span>
+                        </div>
+                        <p style="font-size: 12px; color: #666; margin-top: 10px; text-align: center;">
+                            <i class="fas fa-shield-alt"></i> Secure Payment • Free Cancellation within 24h
+                        </p>
+                    </div>
+                </form>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <!-- FEEDBACK SECTION -->
+        <div class="feedback-section">
+            <div class="feedback-header">
+                <h2><i class="fas fa-comments"></i> Customer Reviews</h2>
+                <div class="average-rating">
+                    <div class="stars">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= average_rating %}
+                                <i class="fas fa-star"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div>
+                        <div class="rating-number">{{ average_rating|floatformat:1 }}</div>
+                        <div class="rating-count">({{ feedback_count }} reviews)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Form -->
+            {% if user.is_authenticated %}
+            <div class="feedback-form">
+                <h3><i class="fas fa-pen"></i> Share Your Experience</h3>
+                <form method="POST" action="{% url 'submit_feedback' car.id %}">
+                    {% csrf_token %}
+                    <div class="rating-input" id="ratingInput">
+                        {% for i in "12345" %}
+                            <i class="far fa-star" data-rating="{{ forloop.counter }}"></i>
+                        {% endfor %}
+                        <input type="hidden" name="rating" id="ratingValue" value="5">
+                    </div>
+                    <textarea name="message" placeholder="Share your experience with this car..." required></textarea>
+                    <button type="submit" class="submit-feedback">
+                        <i class="fas fa-paper-plane"></i> Submit Review
+                    </button>
+                </form>
+            </div>
+            {% else %}
+            <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 10px; margin-bottom: 20px;">
+                <p>Please <a href="{% url 'signin' %}">sign in</a> to submit a review.</p>
+            </div>
+            {% endif %}
+
+            <!-- Feedback List -->
+            <div class="feedback-list">
+                {% if feedbacks %}
+                    {% for feedback in feedbacks %}
+                    <div class="feedback-item">
+                        <div class="feedback-header-small">
+                            <div class="customer-name">{{ feedback.customer.name }}</div>
+                            <div class="feedback-date">{{ feedback.created_at|date:"M d, Y" }}</div>
+                        </div>
+                        <div class="feedback-rating">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= feedback.rating %}
+                                    <i class="fas fa-star"></i>
+                                {% else %}
+                                    <i class="far fa-star"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div class="feedback-message">{{ feedback.message }}</div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-feedback">
+                        <i class="fas fa-comment-slash"></i>
+                        <h3>No Reviews Yet</h3>
+                        <p>Be the first to review this car!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Date validation
+const pickupDateInput = document.getElementById('pickup_date');
+const returnDateInput = document.getElementById('return_date');
+const priceCalculation = document.getElementById('priceCalculation');
+const basePriceElement = document.getElementById('basePrice');
+const insurancePriceElement = document.getElementById('insurancePrice');
+const taxPriceElement = document.getElementById('taxPrice');
+const totalPriceElement = document.getElementById('totalPrice');
+
+// Set minimum dates
+const now = new Date();
+const tomorrow = new Date(now);
+tomorrow.setDate(tomorrow.getDate() + 1);
+
+// Format to YYYY-MM-DDTHH:MM
+function formatDateTime(date) {
+    return date.toISOString().slice(0, 16);
+}
+
+// Set minimum pickup date to current time
+pickupDateInput.min = formatDateTime(now);
+
+// Update return date min when pickup date changes
+pickupDateInput.addEventListener('change', function() {
+    const pickupDate = new Date(this.value);
+    returnDateInput.min = formatDateTime(new Date(pickupDate.getTime() + 3600000)); // 1 hour later
+    
+    // Calculate price
+    calculatePrice();
+});
+
+returnDateInput.addEventListener('change', calculatePrice);
+
+// Price calculation function
+function calculatePrice() {
+    const pickupDate = new Date(pickupDateInput.value);
+    const returnDate = new Date(returnDateInput.value);
+    
+    if (!pickupDate || !returnDate || returnDate <= pickupDate) {
+        priceCalculation.classList.remove('show');
+        return;
+    }
+    
+    // Calculate hours
+    const hours = Math.ceil((returnDate - pickupDate) / (1000 * 60 * 60));
+    
+    if (hours < 1) {
+        priceCalculation.classList.remove('show');
+        return;
+    }
+    
+    // Get car price per hour from page
+    const pricePerHour = parseFloat('{{ car.rent_per_hour }}');
+    
+    // Calculate prices
+    const basePrice = hours * pricePerHour;
+    const insurance = basePrice * 0.05;
+    const tax = basePrice * 0.18;
+    const total = basePrice + insurance + tax;
+    
+    // Update display
+    basePriceElement.textContent = '₹' + basePrice.toFixed(2);
+    insurancePriceElement.textContent = '₹' + insurance.toFixed(2);
+    taxPriceElement.textContent = '₹' + tax.toFixed(2);
+    totalPriceElement.textContent = '₹' + total.toFixed(2);
+    
+    priceCalculation.classList.add('show');
+}
+
+// Star rating functionality
+const stars = document.querySelectorAll('#ratingInput i');
+const ratingValue = document.getElementById('ratingValue');
+
+if (stars.length > 0) {
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            const rating = this.getAttribute('data-rating');
+            ratingValue.value = rating;
+            
+            stars.forEach(s => {
+                if (s.getAttribute('data-rating') <= rating) {
+                    s.classList.remove('far');
+                    s.classList.add('fas', 'active');
+                } else {
+                    s.classList.remove('fas', 'active');
+                    s.classList.add('far');
+                }
+            });
+        });
+        
+        star.addEventListener('mouseover', function() {
+            const rating = this.getAttribute('data-rating');
+            stars.forEach(s => {
+                if (s.getAttribute('data-rating') <= rating) {
+                    s.classList.remove('far');
+                    s.classList.add('fas');
+                } else {
+                    s.classList.remove('fas');
+                    s.classList.add('far');
+                }
+            });
+        });
+    });
+
+    // Reset stars on mouse leave
+    document.getElementById('ratingInput').addEventListener('mouseleave', function() {
+        const currentRating = ratingValue.value;
+        stars.forEach(s => {
+            if (s.getAttribute('data-rating') <= currentRating) {
+                s.classList.remove('far');
+                s.classList.add('fas', 'active');
+            } else {
+                s.classList.remove('fas', 'active');
+                s.classList.add('far');
+            }
+        });
+    });
+}
+
+// Auto-hide messages after 5 seconds
+setTimeout(function() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        alert.style.display = 'none';
+    });
+}, 5000);
+</script>
+</body>
+</html>

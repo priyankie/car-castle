@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Account Access | 2026 Secure Portal</title>
+<style>
+:root {
+    --brand-red: #e31e24;
+    --pure-white: #ffffff;
+    --soft-gray: #f4f4f4;
+    --text-dark: #1a1a1a;
+    --success-green: #28a745;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--soft-gray);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.account-card {
+    background: var(--pure-white);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    border-top: 5px solid var(--brand-red);
+}
+
+h2 { color: var(--text-dark); margin-bottom: 30px; }
+
+.form-group { margin-bottom: 18px; text-align: left; }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+input:focus { border-color: var(--brand-red); outline: none; }
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--brand-red);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-booking {
+    background: var(--success-green);
+    margin-bottom: 10px;
+}
+
+.btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--brand-red); border: 2px solid var(--brand-red); margin-top: 20px; }
+
+.toggle-link {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #666;
+}
+
+.toggle-link span { color: var(--brand-red); cursor: pointer; font-weight: 600; }
+
+.hidden { display: none !important; }
+
+.error-message {
+    color: var(--brand-red);
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}
+
+#profile-pic-preview {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    border: 3px solid var(--brand-red);
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- SIGN IN -->
+<div id="signin-card" class="account-card">
+    <h2>Sign In</h2>
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signin-email" placeholder="name@example.com">
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signin-password" placeholder="••••••••">
+    </div>
+    <button class="btn" onclick="handleSignIn()">Login</button>
+    <div style="margin-top:10px;">
+        <button class="btn-outline" onclick="toggleForms('reset')">Forgot Password?</button>
+    </div>
+    <div class="toggle-link">Don't have an account? <span onclick="toggleForms('signup')">Sign Up</span></div>
+</div>
+
+<!-- SIGN UP -->
+<div id="signup-card" class="account-card hidden">
+    <h2>Create Account</h2>
+    <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="John Doe">
+        <p id="name-error" class="error-message">Name cannot be empty.</p>
+    </div>
+    <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signup-email" placeholder="name@example.com">
+        <p id="email-error" class="error-message">Please enter a valid email.</p>
+    </div>
+    <div class="form-group">
+        <label>Contact Number</label>
+        <input type="tel" id="signup-contact" placeholder="+1234567890">
+        <p id="contact-error" class="error-message">Contact number required.</p>
+    </div>
+    <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="••••••••">
+    </div>
+    <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="signup-confirm-password" placeholder="••••••••">
+        <p id="password-error" class="error-message">Passwords must match and be at least 6 characters.</p>
+    </div>
+    <button class="btn" onclick="handleSignUp()">Register</button>
+    <div class="toggle-link">Already have an account? <span onclick="toggleForms('signin')">Sign In</span></div>
+</div>
+
+<!-- FORGOT / RESET PASSWORD -->
+<div id="reset-card" class="account-card hidden">
+    <h2>Reset Password</h2>
+    <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Enter your registered email to set a new password.</p>
+    <div class="form-group">
+        <label>Registered Email</label>
+        <input type="email" id="reset-email" placeholder="name@example.com">
+    </div>
+    <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="reset-new-password" placeholder="••••••••">
+    </div>
+    <button class="btn" onclick="handleReset()">Update Password</button>
+    <div class="toggle-link"><span onclick="toggleForms('signin')">Back to Login</span></div>
+</div>
+
+<!-- DASHBOARD (WELCOME PAGE) -->
+<div id="dashboard-card" class="account-card hidden">
+    <img id="profile-pic-preview" alt="Profile Picture">
+    <h2 id="dashboard-title">Welcome!</h2>
+    <p style="color: #666; margin-bottom: 25px;">You have successfully signed in to your account. You can now manage your services or proceed to your booking.</p>
+    
+    <!-- THE PROCEED BUTTON -->
+    <a href="/bookinghistory" class="btn btn-booking">Proceed To Booking</a>
+    
+    <button class="btn btn-outline" onclick="logout()">Sign Out</button>
+</div>
+
+<script>
+// Local Mock Storage
+let savedUser = JSON.parse(localStorage.getItem('user')) || { email: "test@example.com", password: "password123", name: "Guest User" };
+
+function toggleForms(view){
+    ['signin','signup','dashboard','reset'].forEach(v=>{
+        document.getElementById(v+'-card').classList.add('hidden');
+    });
+    document.getElementById(view+'-card').classList.remove('hidden');
+}
+
+// Sign Up Logic
+function handleSignUp(){
+    const name = document.getElementById('signup-name').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const contact = document.getElementById('signup-contact').value.trim();
+    const password = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('signup-confirm-password').value;
+
+    let valid = true;
+    document.querySelectorAll('.error-message').forEach(e=>e.style.display='none');
+
+    if(!name){document.getElementById('name-error').style.display='block'; valid=false;}
+    if(!/^\S+@\S+\.\S+$/.test(email)){document.getElementById('email-error').style.display='block'; valid=false;}
+    if(!contact){document.getElementById('contact-error').style.display='block'; valid=false;}
+    if(password.length < 6 || password !== confirm){document.getElementById('password-error').style.display='block'; valid=false;}
+
+    if(valid){
+        savedUser = {name, email, contact, password};
+        localStorage.setItem('user', JSON.stringify(savedUser));
+        alert('Registration successful! Please login.');
+        toggleForms('signin');
+    }
+}
+
+// Sign In Logic
+function handleSignIn(){
+    const email = document.getElementById('signin-email').value.trim();
+    const password = document.getElementById('signin-password').value;
+
+    if(email === savedUser.email && password === savedUser.password){
+        showDashboard();
+    } else {
+        alert('Invalid email or password.');
+    }
+}
+
+// Reset Logic
+function handleReset(){
+    const email = document.getElementById('reset-email').value.trim();
+    const newPass = document.getElementById('reset-new-password').value;
+
+    if(email === savedUser.email && newPass.length >= 6){
+        savedUser.password = newPass;
+        localStorage.setItem('user', JSON.stringify(savedUser));
+        alert('Password updated! Please login.');
+        toggleForms('signin');
+    } else {
+        alert('Verification failed. Ensure the email is correct and password is 6+ chars.');
+    }
+}
+
+function showDashboard(){
+    document.getElementById('dashboard-title').textContent = `Welcome, ${savedUser.name}!`;
+    toggleForms('dashboard');
+}
+
+function logout(){ 
+    toggleForms('signin'); 
+}
+</script>
+</body>
+</html>
+<!-- priyanki@gmail.com -->
